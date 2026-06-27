@@ -16,7 +16,6 @@ import { globalErrorHandler } from "./middleware/error.middleware.js";
 
 /* Routes */
 import authRoutes from "./routes/auth.routes.js";
-import testRoutes from "./routes/test.routes.js";
 import publicRoutes from "./routes/public.routes.js";
 import folderRoutes from "./routes/folder.routes.js";
 import subscriptionRoutes from "./routes/subscription.routes.js";
@@ -88,7 +87,6 @@ app.get("/api/health", (_req, res) => {
 /* -------------------------------------------------------------------------- */
 
 app.use("/api/auth", authRoutes);
-app.use("/api/test", testRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/folders", folderRoutes);
 app.use("/api/subscription", subscriptionRoutes);

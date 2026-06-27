@@ -1,34 +1,41 @@
 import cron from "node-cron";
-
 import { Subscription } from "../models/subscription.model.js";
+import { logger } from "../utils/logger.js";
 
+// Run every day at midnight (IST time)
+// 0 0 * * *
 cron.schedule(
-  "0 0 1 * *",
+  "0 0 * * *",
   async () => {
     try {
-      console.log(
-        "Resetting monthly upload counts..."
+      logger.info(
+        "Starting subscription reset cron job..."
       );
 
-      await Subscription.updateMany(
-        {},
-        {
-          uploadCount: 0,
-          currentMonth:
-            new Date()
-              .toISOString()
-              .slice(0, 7),
-        }
-      );
+      const now = new Date();
+      const expiredCount =
+        await Subscription.updateMany(
+          {
+            expiresAt: { $lt: now },
+            status: "active",
+          },
+          {
+            status: "expired",
+          }
+        );
 
-      console.log(
-        "Monthly uploads reset successfully"
+      logger.info(
+        `Expired subscriptions updated count: ${expiredCount.modifiedCount}`
       );
     } catch (error) {
-      console.error(
-        "Subscription Reset Error:",
-        error
+      logger.error(
+        "Subscription Reset cron job failed",
+        error as Error
       );
     }
+  },
+  {
+    scheduled: true,
+    timezone: "Asia/Kolkata",
   }
 );

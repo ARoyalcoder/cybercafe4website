@@ -8,8 +8,7 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import "./jobs/subscriptionReset.js";
-
-
+import { logger } from "./utils/logger.js";
 
 const PORT = Number(process.env.PORT) || 5000;
 
@@ -23,11 +22,10 @@ const startServer = async () => {
     await connectRedis();
 
     server = app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
+      logger.info(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error("❌ Database Connection Failed");
-    console.error(error);
+    logger.error("Database/Redis Connection Failed", error as Error);
     process.exit(1);
   }
 };
@@ -37,8 +35,7 @@ startServer();
 /* ---------------- Unhandled Promise Rejection ---------------- */
 
 process.on("unhandledRejection", (reason) => {
-  console.error("❌ UNHANDLED REJECTION");
-  console.error(reason);
+  logger.error("UNHANDLED REJECTION", reason as Error);
 
   if (server) {
     server.close(() => {
@@ -52,20 +49,18 @@ process.on("unhandledRejection", (reason) => {
 /* ---------------- Uncaught Exception ---------------- */
 
 process.on("uncaughtException", (error) => {
-  console.error("❌ UNCAUGHT EXCEPTION");
-  console.error(error);
-
+  logger.error("UNCAUGHT EXCEPTION", error);
   process.exit(1);
 });
 
 /* ---------------- SIGTERM ---------------- */
 
 process.on("SIGTERM", () => {
-  console.log("⚠️ SIGTERM Received");
+  logger.warn("SIGTERM Received");
 
   if (server) {
     server.close(() => {
-      console.log("Server Closed");
+      logger.info("Server Closed");
       process.exit(0);
     });
   }
@@ -74,7 +69,7 @@ process.on("SIGTERM", () => {
 /* ---------------- SIGINT (Ctrl + C) ---------------- */
 
 process.on("SIGINT", () => {
-  console.log("⚠️ Server Stopped");
+  logger.warn("Server Stopped via SIGINT");
 
   if (server) {
     server.close(() => {

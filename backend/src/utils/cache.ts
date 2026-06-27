@@ -1,4 +1,5 @@
 import { redisClient, isRedisConnected } from "../config/redis.js";
+import { logger } from "./logger.js";
 
 /**
  * Retrieves cached data from Redis.
@@ -10,7 +11,7 @@ export const cacheGet = async (key: string): Promise<any | null> => {
     const data = await redisClient.get(key);
     return data ? JSON.parse(data) : null;
   } catch (error) {
-    console.error(`[Cache] Redis Get Error for key ${key}:`, error);
+    logger.error(`[Cache] Redis Get Error for key ${key}`, error as Error);
     return null;
   }
 };
@@ -26,7 +27,7 @@ export const cacheSet = async (key: string, value: any, ttlSeconds: number = 300
       EX: ttlSeconds,
     });
   } catch (error) {
-    console.error(`[Cache] Redis Set Error for key ${key}:`, error);
+    logger.error(`[Cache] Redis Set Error for key ${key}`, error as Error);
   }
 };
 
@@ -39,10 +40,10 @@ export const cacheInvalidateUser = async (userId: string): Promise<void> => {
     const keys = await redisClient.keys(`folders:user:${userId}:*`);
     if (keys.length) {
       await redisClient.del(keys);
-      console.log(`[Cache] Invalidated ${keys.length} list keys for user ${userId}`);
+      logger.info(`[Cache] Invalidated ${keys.length} list keys for user ${userId}`);
     }
   } catch (error) {
-    console.error(`[Cache] Redis Invalidate User Error for ${userId}:`, error);
+    logger.error(`[Cache] Redis Invalidate User Error for ${userId}`, error as Error);
   }
 };
 
@@ -54,9 +55,9 @@ export const cacheInvalidateFolder = async (folderId: string, userId: string): P
   try {
     const key = `folder:details:${folderId}:user:${userId}`;
     await redisClient.del(key);
-    console.log(`[Cache] Invalidated detail key: ${key}`);
+    logger.info(`[Cache] Invalidated detail key: ${key}`);
     await cacheInvalidateUser(userId);
   } catch (error) {
-    console.error(`[Cache] Redis Invalidate Folder Error for ${folderId}:`, error);
+    logger.error(`[Cache] Redis Invalidate Folder Error for ${folderId}`, error as Error);
   }
 };

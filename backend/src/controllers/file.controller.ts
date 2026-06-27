@@ -1,6 +1,7 @@
 import { PDFDocument } from "pdf-lib";
 import axios from "axios";
 import { File } from "../models/file.model.js";
+import { logger } from "../utils/logger.js";
 
 export const downloadFile =
     async (
@@ -124,7 +125,7 @@ export const compressPdf =
                 )
             );
         } catch (error) {
-            console.error(error);
+            logger.error("PDF compression failed", error as Error);
 
             return res.status(500).json({
                 success: false,

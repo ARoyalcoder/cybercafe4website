@@ -8,6 +8,7 @@ import { Subscription } from "../models/subscription.model.js";
 import { PLAN_LIMITS } from "../utils/planLimits.js";
 import { supabase } from "../config/supabase.js";
 import { cacheInvalidateUser } from "../utils/cache.js";
+import { logger } from "../utils/logger.js";
 
 // Sanitize filename to prevent directory traversal and special character issues
 const sanitizeFilename = (filename: string): string => {
@@ -267,10 +268,7 @@ export const uploadCustomerFile = async (
       files: uploadedFiles,
     });
   } catch (error) {
-    console.error(
-      "Upload Error:",
-      error
-    );
+    logger.error("Upload Error", error as Error);
 
     if (uploadedPaths.length) {
       try {
@@ -282,10 +280,7 @@ export const uploadCustomerFile = async (
       } catch (
       cleanupError
       ) {
-        console.error(
-          "Cleanup Error:",
-          cleanupError
-        );
+        logger.error("Cleanup Error", cleanupError as Error);
       }
     }
 
@@ -310,10 +305,7 @@ export const uploadCustomerFile = async (
       } catch (
       rollbackError
       ) {
-        console.error(
-          "Rollback Error:",
-          rollbackError
-        );
+        logger.error("Rollback Error", rollbackError as Error);
       }
     }
 

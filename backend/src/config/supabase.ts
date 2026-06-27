@@ -1,21 +1,13 @@
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
+import { logger } from "../utils/logger.js";
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceRoleKey =
   process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-console.log(
-  "Supabase URL:",
-  supabaseUrl ? "Loaded" : "Missing"
-);
-
-console.log(
-  "Supabase Service Key:",
-  supabaseServiceRoleKey
-    ? "Loaded"
-    : "Missing"
-);
+logger.info(`Supabase URL: ${supabaseUrl ? "Loaded" : "Missing"}`);
+logger.info(`Supabase Service Key: ${supabaseServiceRoleKey ? "Loaded" : "Missing"}`);
 
 if (!supabaseUrl) {
   throw new Error(

@@ -2,6 +2,7 @@ import { File } from "../models/file.model.js";
 import { Subscription } from "../models/subscription.model.js";
 import { Folder } from "../models/folder.model.js";
 import { PLAN_LIMITS } from "../utils/planLimits.js";
+import { logger } from "../utils/logger.js";
 
 export const getRecentUploads =
     async (
@@ -79,7 +80,7 @@ export const getDashboardStats =
                 },
             });
         } catch (error) {
-            console.log(error);
+            logger.error("Get Dashboard Stats Failed", error as Error);
 
             return res.status(500).json({
                 success: false,

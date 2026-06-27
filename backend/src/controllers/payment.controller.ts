@@ -4,6 +4,7 @@ import { Subscription }
 import razorpay from
     "../config/razorpay.js";
 import { Payment } from "../models/payment.model.js";
+import { logger } from "../utils/logger.js";
 
 const PLAN_PRICES = {
 
@@ -61,12 +62,6 @@ export const verifyPayment = async (
             plan,
         } = req.body;
 
-        console.log({
-            razorpay_order_id,
-            razorpay_payment_id,
-            razorpay_signature,
-            plan,
-        });
         if (
             !razorpay_order_id ||
             !razorpay_payment_id ||
@@ -162,10 +157,7 @@ export const verifyPayment = async (
                 "Subscription upgraded successfully",
         });
     } catch (error) {
-        console.error(
-            "Verify Payment Error:",
-            error
-        );
+        logger.error("Verify Payment Error", error as Error);
 
         return res.status(500).json({
             success: false,

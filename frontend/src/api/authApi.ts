@@ -4,7 +4,6 @@ export const getProfile =
   async () => {
     const response =
       await api.get("/auth/me");
-console.log(response.data);
     return response.data;
   };
 

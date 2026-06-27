@@ -100,7 +100,6 @@ export const googleSuccess = asyncHandler(
     const token = generateToken(
       user._id.toString()
     );
-    console.log(user);
     res.cookie("token", token, {
       httpOnly: true,
       secure:

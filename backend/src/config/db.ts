@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { logger } from "../utils/logger.js";
 
 const connectDB = async (): Promise<void> => {
   try {
@@ -12,11 +13,11 @@ const connectDB = async (): Promise<void> => {
       } as mongoose.ConnectOptions
     );
 
-    console.log(
+    logger.info(
       `MongoDB Connected: ${connectionInstance.connection.host}`
     );
   } catch (error) {
-    console.error("MongoDB Connection Error:", error);
+    logger.error("MongoDB Connection Error", error as Error);
     process.exit(1);
   }
 };

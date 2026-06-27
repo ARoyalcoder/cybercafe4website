@@ -3,6 +3,7 @@ import { Folder } from "../models/folder.model.js";
 import { File } from "../models/file.model.js";
 import { supabase } from "../config/supabase.js";
 import { cacheGet, cacheSet, cacheInvalidateFolder, cacheInvalidateUser } from "../utils/cache.js";
+import { logger } from "../utils/logger.js";
 
 
 
@@ -95,7 +96,7 @@ export const getMyFolders = async (
       ...result,
     });
   } catch (error) {
-    console.error(error);
+    logger.error("Failed to fetch folders", error as Error);
 
     return res.status(500).json({
       success: false,
@@ -166,7 +167,7 @@ export const updateFolderStatus =
         folder,
       });
     } catch (error) {
-      console.error(error);
+      logger.error("Failed to update folder status", error as Error);
 
       return res.status(500).json({
         success: false,
@@ -210,10 +211,7 @@ export const deleteFolder = async (
           .remove(paths);
 
       if (error) {
-        console.error(
-          "Supabase Delete Error:",
-          error
-        );
+        logger.error("Supabase Delete Error", error);
 
         return res.status(500).json({
           success: false,
@@ -242,7 +240,7 @@ export const deleteFolder = async (
         "Folder deleted successfully",
     });
   } catch (error) {
-    console.error(error);
+    logger.error("Failed to delete folder", error as Error);
 
     return res.status(500).json({
       success: false,
@@ -297,10 +295,7 @@ export const deleteMultipleFolders =
             );
 
         if (error) {
-          console.error(
-            "Supabase Delete Error:",
-            error
-          );
+          logger.error("Supabase Bulk Delete Error", error);
 
           return res.status(500).json({
             success: false,
@@ -338,7 +333,7 @@ export const deleteMultipleFolders =
           "Folders deleted successfully",
       });
     } catch (error) {
-      console.error(error);
+      logger.error("Failed to bulk delete folders", error as Error);
 
       return res.status(500).json({
         success: false,
@@ -404,10 +399,7 @@ export const getFolderDetails =
         ...result,
       });
     } catch (error) {
-      console.error(
-        "Folder Details Error:",
-        error
-      );
+      logger.error("Folder Details Error", error as Error);
 
       return res.status(500).json({
         success: false,
