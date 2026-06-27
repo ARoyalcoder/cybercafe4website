@@ -21,21 +21,21 @@ export default function SubscriptionPage() {
   const plans = [
     {
       name: "plus",
-      price: 15,
+      price: 7,
       storage: "1 GB",
       uploads: "350 Uploads",
       time: "1 Month",
     },
     {
       name: "prime",
-      price: 35,
+      price: 15,
       storage: "2 GB",
       uploads: "1000 Uploads",
       time: "1 Month",
     },
     {
       name: "pro",
-      price: 99,
+      price: 35,
       storage: "10 GB",
       uploads: "5000 Uploads",
       time: "1 Month",

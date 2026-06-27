@@ -5,12 +5,16 @@ import {
 import {
   ChevronDown,
   LinkIcon,
-
+  Menu,
 } from "lucide-react";
 import { getProfile } from "../../api/authApi";
 
+interface NavbarProps {
+  onMenuClick: () => void;
+  isSidebarOpen?: boolean;
+}
 
-export default function Navbar() {
+export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
   const [user, setUser] =
     useState<any>(null);
   const [showProfile, setShowProfile] =
@@ -27,883 +31,42 @@ export default function Navbar() {
     <header
       className="
       h-20
-      px-8
+      px-4
+      md:px-8
       flex
       items-center
       justify-between
+      w-full
     "
     >
       {/* Left */}
 
-      <div>
-        <h2 className="text-2xl font-bold text-white">
-          Dashboard
-        </h2>
+      <div className="flex items-center gap-3">
+        {/* Hamburger menu */}
+        {!isSidebarOpen && (
+          <button
+            onClick={onMenuClick}
+            className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+          >
+            <Menu size={24} />
+          </button>
+        )}
 
-        <p className="text-sm text-slate-400">
-          Welcome back,{" "}
-          {user?.name || "User"}
-        </p>
+        <div>
+          <h2 className="text-xl md:text-2xl font-bold text-white">
+            Dashboard
+          </h2>
+
+          <p className="text-xs md:text-sm text-slate-400">
+            Welcome back,{" "}
+            {user?.name || "User"}
+          </p>
+        </div>
       </div>
 
       {/* Right */}
 
       <div className="flex items-center gap-4">
-        {/* Search */}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        {/* Notifications */}
-
-
         {/* Profile */}
 
         <div
@@ -927,6 +90,7 @@ export default function Navbar() {
             px-3
             py-2
             backdrop-blur-xl
+            cursor-pointer
           "
           >
             <div
@@ -972,14 +136,16 @@ export default function Navbar() {
               absolute
               right-0
               top-16
-              w-105
+              w-72
+              md:w-96
               overflow-hidden
               rounded-3xl
               border
-              border-white/10
-              bg-[#0f172a]
+              border-white/5
+              bg-panel-dark/95
               backdrop-blur-2xl
               shadow-2xl
+              z-50
             "
             >
               {/* Header */}
@@ -1013,12 +179,12 @@ export default function Navbar() {
                       ?.toUpperCase()}
                   </div>
 
-                  <div>
-                    <h3 className="font-bold text-lg">
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-lg truncate">
                       {user?.name}
                     </h3>
 
-                    <p className="text-sm text-white/80">
+                    <p className="text-sm text-white/80 truncate">
                       {user?.email}
                     </p>
                   </div>
@@ -1033,8 +199,8 @@ export default function Navbar() {
                     className="
                     rounded-2xl
                     border
-                    border-white/10
-                    bg-white/5
+                    border-white/5
+                    bg-white/2
                     p-4
                   "
                   >
@@ -1051,8 +217,8 @@ export default function Navbar() {
                     className="
                     rounded-2xl
                     border
-                    border-white/10
-                    bg-white/5
+                    border-white/5
+                    bg-white/2
                     p-4
                   "
                   >
@@ -1077,8 +243,8 @@ export default function Navbar() {
                   className="
                   rounded-2xl
                   border
-                  border-white/10
-                  bg-white/5
+                  border-white/5
+                  bg-white/2
                   p-4
                 "
                 >
@@ -1087,7 +253,7 @@ export default function Navbar() {
                     Public Upload Link
                   </div>
 
-                  <p className="break-all text-sm text-white">
+                  <p className="break-all text-xs text-white">
                     {user?.publicLink}
                   </p>
                 </div>
@@ -1108,7 +274,7 @@ export default function Navbar() {
                       Email
                     </span>
 
-                    <span className="text-white">
+                    <span className="text-white truncate max-w-[150px]" title={user?.email}>
                       {user?.email}
                     </span>
                   </div>

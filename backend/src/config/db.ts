@@ -3,7 +3,13 @@ import mongoose from "mongoose";
 const connectDB = async (): Promise<void> => {
   try {
     const connectionInstance = await mongoose.connect(
-      process.env.MONGODB_URI as string
+      process.env.MONGODB_URI as string,
+      {
+        maxPoolSize: 100, // Handle high concurrent queries
+        minPoolSize: 10,  // Pre-warmed sockets ready
+        socketTimeoutMS: 45000,
+        serverSelectionTimeoutMS: 5000,
+      } as mongoose.ConnectOptions
     );
 
     console.log(

@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { Folder } from "../models/folder.model.js";
 import { File } from "../models/file.model.js";
 import { supabase } from "../config/supabase.js";
+import { cacheGet, cacheSet, cacheInvalidateFolder, cacheInvalidateUser } from "../utils/cache.js";
 
 
 
@@ -21,6 +22,17 @@ export const getMyFolders = async (
 
     const status =
       req.query.status || "";
+
+    const cacheKey = `folders:user:${req.user._id}:page:${page}:limit:${limit}:search:${search}:status:${status}`;
+    const cachedData = await cacheGet(cacheKey);
+    if (cachedData) {
+      return res.status(200).json({
+        success: true,
+        folders: cachedData.folders,
+        pagination: cachedData.pagination,
+        fromCache: true,
+      });
+    }
 
     const query: any = {
       owner: req.user._id,
@@ -62,24 +74,25 @@ export const getMyFolders = async (
         )
         .limit(limit);
 
-    return res.status(200).json({
-      success: true,
-
+    const result = {
       folders,
-
       pagination: {
         currentPage: page,
-
         totalPages:
           Math.ceil(
             totalFolders /
             limit
           ),
-
         totalFolders,
-
         limit,
       },
+    };
+
+    await cacheSet(cacheKey, result, 120); // cache lists for 2 mins
+
+    return res.status(200).json({
+      success: true,
+      ...result,
     });
   } catch (error) {
     console.error(error);
@@ -142,6 +155,9 @@ export const updateFolderStatus =
             "Folder not found",
         });
       }
+
+      // Invalidate Redis Cache
+      await cacheInvalidateFolder(folder._id.toString(), req.user._id.toString());
 
       return res.status(200).json({
         success: true,
@@ -216,6 +232,9 @@ export const deleteFolder = async (
     await Folder.findByIdAndDelete(
       folder._id
     );
+
+    // Invalidate Cache
+    await cacheInvalidateFolder(folder._id.toString(), req.user._id.toString());
 
     return res.status(200).json({
       success: true,
@@ -307,6 +326,12 @@ export const deleteMultipleFolders =
           req.user._id,
       });
 
+      // Invalidate Cache
+      await cacheInvalidateUser(req.user._id.toString());
+      for (const id of folderIds) {
+        await cacheInvalidateFolder(id, req.user._id.toString());
+      }
+
       return res.status(200).json({
         success: true,
         message:
@@ -331,6 +356,17 @@ export const getFolderDetails =
     res: Response
   ) => {
     try {
+      const cacheKey = `folder:details:${req.params.id}:user:${req.user._id}`;
+      const cachedData = await cacheGet(cacheKey);
+      if (cachedData) {
+        return res.status(200).json({
+          success: true,
+          folder: cachedData.folder,
+          files: cachedData.files,
+          fromCache: true,
+        });
+      }
+
       const folder =
         await Folder.findOne({
           _id: req.params.id,
@@ -356,10 +392,16 @@ export const getFolderDetails =
             createdAt: -1,
           });
 
-      return res.status(200).json({
-        success: true,
+      const result = {
         folder,
         files,
+      };
+
+      await cacheSet(cacheKey, result, 300); // cache details for 5 mins
+
+      return res.status(200).json({
+        success: true,
+        ...result,
       });
     } catch (error) {
       console.error(

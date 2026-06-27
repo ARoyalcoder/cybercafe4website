@@ -6,9 +6,13 @@ import { File } from "../models/file.model.js";
 import { Subscription } from "../models/subscription.model.js";
 
 import { PLAN_LIMITS } from "../utils/planLimits.js";
+import { supabase } from "../config/supabase.js";
+import { cacheInvalidateUser } from "../utils/cache.js";
 
-
-import { supabase } from "../config/supabase.js"
+// Sanitize filename to prevent directory traversal and special character issues
+const sanitizeFilename = (filename: string): string => {
+  return filename.replace(/[^a-zA-Z0-9.\-_]/g, "_");
+};
 
 export const uploadCustomerFile = async (
   req: Request,
@@ -178,8 +182,9 @@ export const uploadCustomerFile = async (
     const uploadedFiles =
       await Promise.all(
         files.map(async (file) => {
+          const safeName = sanitizeFilename(file.originalname);
           const storagePath =
-            `${user._id}/${folderName}/${timestamp}-${file.originalname}`;
+            `${user._id}/${folderName}/${timestamp}-${safeName}`;
 
           const { error } =
             await supabase.storage
@@ -227,8 +232,7 @@ export const uploadCustomerFile = async (
             uploadedBy: {
               name: customerName,
             },
-            fileName:
-              file.originalname,
+            fileName: safeName,
             fileType:
               file.mimetype,
             fileSize: file.size,
@@ -245,6 +249,9 @@ export const uploadCustomerFile = async (
         status: "completed",
       }
     );
+
+    // Invalidate Redis list cache for admin user so new folders show up instantly
+    await cacheInvalidateUser(user._id.toString());
 
     return res.status(201).json({
       success: true,

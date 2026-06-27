@@ -44,13 +44,11 @@ const folderSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-    createdAt: {
-      type: Date,
-      default: Date.now,
-      index: true,
-    },
   }
 );
+
+folderSchema.index({ owner: 1, createdAt: -1 });
+folderSchema.index({ owner: 1, status: 1, createdAt: -1 });
 
 export const Folder = mongoose.model(
   "Folder",

@@ -5,7 +5,9 @@ import {
   Settings,
   QrCode,
   ChevronRight,
+  ChevronLeft,
   LogOut,
+  X,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../../api/authApi";
@@ -41,7 +43,12 @@ const menuItems = [
   },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const navigate =
     useNavigate();
   const handleLogout =
@@ -76,7 +83,7 @@ export default function Sidebar() {
     };
   return (
     <aside
-      className="
+      className={`
       fixed
       left-0
       top-0
@@ -84,16 +91,19 @@ export default function Sidebar() {
       h-screen
       w-72
       border-r
-      border-white/10
-      bg-[#020617]
+      border-white/5
+      bg-panel-dark/95
       backdrop-blur-xl
       flex
       flex-col
-    "
+      transition-transform
+      duration-300
+      ${isOpen ? "translate-x-0" : "-translate-x-full"}
+    `}
     >
       {/* Logo */}
 
-      <div className="h-20 px-6 border-b border-white/10 flex items-center">
+      <div className="h-20 px-6 border-b border-white/5 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div
             className="
@@ -126,6 +136,15 @@ export default function Sidebar() {
             </p>
           </div>
         </div>
+
+        {/* Toggle button for both Desktop and Mobile */}
+        <button
+          onClick={onClose}
+          className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition-all"
+        >
+          <X size={20} className="lg:hidden" />
+          <ChevronLeft size={20} className="hidden lg:block" />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -252,13 +271,13 @@ export default function Sidebar() {
 
       {/* User */}
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-white/5 p-4">
         <div
           className="
           rounded-2xl
-          bg-white/5
+          bg-white/2
           border
-          border-white/10
+          border-white/5
           p-3
         "
         >

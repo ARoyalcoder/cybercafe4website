@@ -32,7 +32,7 @@ export default function Login() {
 
   return (
 
-  <div className="relative min-h-screen overflow-hidden bg-[#030712]">
+  <div className="relative min-h-screen overflow-hidden bg-#030712">
     {/* Aurora Background */}
 
 
@@ -77,12 +77,9 @@ export default function Login() {
       w-full
       max-w-md
       rounded-4xl
-      bg-white/5
-      border
-      border-white/10
-      backdrop-blur-2xl
+      glass-panel
       p-8
-      shadow-[0_0_60px_rgba(139,92,246,0.15)]
+      shadow-[0_0_80px_rgba(139,92,246,0.2)]
     "
   >
     {/* Logo */}

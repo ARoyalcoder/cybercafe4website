@@ -76,16 +76,13 @@ export default function Settings() {
         <div
           className="
           rounded-3xl
-          border
-          border-white/10
-          bg-white/5
-          backdrop-blur-xl
           overflow-hidden
+          glass-panel
         "
         >
           {/* Card Header */}
 
-          <div className="p-6 border-b border-white/10">
+          <div className="p-6 border-b border-white/5">
             <div className="flex items-center gap-4">
               <div
                 className="

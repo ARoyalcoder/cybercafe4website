@@ -3,116 +3,121 @@ import {
     Route,
 } from "react-router-dom";
 
-import Login from "../pages/auth/Login";
-
-import Dashboard from "../pages/dashboard/Dashboard";
-import AuthSuccess from "../pages/auth/AuthSuccess";
+import { lazy, Suspense } from "react";
 import ProtectedRoute from "../components/common/ProtectedRoute";
-import FolderList from "../pages/folders/FolderList";
-import FolderDetails from "../pages/folders/FolderDetail";
-import Subscription from "../pages/subscription/Subscription";
-import PaymentHistory from "../pages/payments/PaymentHistory";
-import Settings from "../settings/Settings";
-import PaymentSuccess from "../pages/payments/PaymentSuccess";
-import PaymentFailed from "../pages/payments/PaymentFailed";
-import PublicUpload from "../pages/public/PublicUpload";
-import QrPage from "../pages/qr/QrPage";
+import Loader from "../components/Loader/Loader";
+
+const Login = lazy(() => import("../pages/auth/Login"));
+const Dashboard = lazy(() => import("../pages/dashboard/Dashboard"));
+const AuthSuccess = lazy(() => import("../pages/auth/AuthSuccess"));
+const FolderList = lazy(() => import("../pages/folders/FolderList"));
+const FolderDetails = lazy(() => import("../pages/folders/FolderDetail"));
+const Subscription = lazy(() => import("../pages/subscription/Subscription"));
+const PaymentHistory = lazy(() => import("../pages/payments/PaymentHistory"));
+const Settings = lazy(() => import("../settings/Settings"));
+const PaymentSuccess = lazy(() => import("../pages/payments/PaymentSuccess"));
+const PaymentFailed = lazy(() => import("../pages/payments/PaymentFailed"));
+const PublicUpload = lazy(() => import("../pages/public/PublicUpload"));
+const QrPage = lazy(() => import("../pages/qr/QrPage"));
+const LandingPage = lazy(() => import("../pages/landing/LandingPage"));
  
 
 export default function AppRoutes() {
-
-
     return (
-        <Routes>
-            <Route
-                path="/login"
-                element={<Login />}
-            />
+        <Suspense fallback={<Loader />}>
+            <Routes>
+                <Route
+                    path="/"
+                    element={<LandingPage />}
+                />
 
-            <Route
-                path="/auth/success"
-                element={<AuthSuccess />}
-            />
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
 
-            <Route
-                path="/dashboard"
-                element={
-                    <ProtectedRoute>
-                        <Dashboard />
-                    </ProtectedRoute>
-                }
-            />
-            <Route
-                path="/folders"
-                element={
-                    <ProtectedRoute>
-                        <FolderList />
-                    </ProtectedRoute>
-                }
-            />
+                <Route
+                    path="/auth/success"
+                    element={<AuthSuccess />}
+                />
 
-            <Route
-                path="/folders/:id"
-                element={
-                    <ProtectedRoute>
-                        <FolderDetails />
-                    </ProtectedRoute>
-                }
-            />
-            <Route
-                path="/subscription"
-                element={
-                    <ProtectedRoute>
-                        <Subscription />
-                    </ProtectedRoute>
-                }
-            />
-            <Route
-                path="/payments"
-                element={
-                    <ProtectedRoute>
-                        <PaymentHistory />
-                    </ProtectedRoute>
-                }
-            />
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/folders"
+                    element={
+                        <ProtectedRoute>
+                            <FolderList />
+                        </ProtectedRoute>
+                    }
+                />
 
+                <Route
+                    path="/folders/:id"
+                    element={
+                        <ProtectedRoute>
+                            <FolderDetails />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/subscription"
+                    element={
+                        <ProtectedRoute>
+                            <Subscription />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/payments"
+                    element={
+                        <ProtectedRoute>
+                            <PaymentHistory />
+                        </ProtectedRoute>
+                    }
+                />
 
-            <Route
-                path="/settings"
-                element={
-                    <ProtectedRoute>
-                        <Settings />
-                    </ProtectedRoute>
-                }
-            />
-            <Route
-                path="/payment-success"
-                element={
-                    <PaymentSuccess />
-                }
-            />
+                <Route
+                    path="/settings"
+                    element={
+                        <ProtectedRoute>
+                            <Settings />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/payment-success"
+                    element={
+                        <PaymentSuccess />
+                    }
+                />
 
-            <Route
-                path="/payment-failed"
-                element={
-                    <PaymentFailed />
-                }
-            />
+                <Route
+                    path="/payment-failed"
+                    element={
+                        <PaymentFailed />
+                    }
+                />
 
-
-            <Route
-                path="/user/:slug"
-                element={<PublicUpload />}
-            />
-            <Route
-                path="/qr"
-                element={
-                    <ProtectedRoute>
-                        <QrPage />
-                    </ProtectedRoute>
-                }
-            />
-
-        </Routes>
+                <Route
+                    path="/user/:slug"
+                    element={<PublicUpload />}
+                />
+                <Route
+                    path="/qr"
+                    element={
+                        <ProtectedRoute>
+                            <QrPage />
+                        </ProtectedRoute>
+                    }
+                />
+            </Routes>
+        </Suspense>
     );
 }

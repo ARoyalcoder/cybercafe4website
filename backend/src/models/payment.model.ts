@@ -28,6 +28,8 @@ const paymentSchema =
     }
   );
 
+paymentSchema.index({ user: 1, createdAt: -1 });
+
 export const Payment =
   mongoose.model(
     "Payment",

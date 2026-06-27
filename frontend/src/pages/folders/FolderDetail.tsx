@@ -49,6 +49,30 @@ export default function FolderDetails() {
   const [error, setError] =
     useState<string | null>(null);
 
+  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (data?.folder?._id) {
+      try {
+        const opened = JSON.parse(localStorage.getItem("openedFolderIds") || "[]");
+        if (!opened.includes(data.folder._id)) {
+          opened.push(data.folder._id);
+          localStorage.setItem("openedFolderIds", JSON.stringify(opened));
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, [data]);
+
+  const handleSelectFile = useCallback((fileId: string) => {
+    setSelectedFiles((prev) =>
+      prev.includes(fileId)
+        ? prev.filter((id) => id !== fileId)
+        : [...prev, fileId]
+    );
+  }, []);
+
   useEffect(() => {
     if (!id) return;
 
@@ -140,11 +164,9 @@ export default function FolderDetails() {
     <section
       className="
     rounded-3xl
-    bg-white/5
-    border
-    border-white/10
-    backdrop-blur-xl
-    p-8
+    glass-panel
+    p-6
+    md:p-8
   "
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -182,17 +204,14 @@ export default function FolderDetails() {
         className="
     grid
     grid-cols-1
-    md:grid-cols-2
-    lg:grid-cols-3
-    xl:grid-cols-5
+    sm:grid-cols-3
     gap-6
+    mt-6
   "
       >        <div
         className="
         rounded-2xl
-        border
-        border-white/10
-        bg-white/5
+        glass-card
         p-5
       "
       >
@@ -208,9 +227,7 @@ export default function FolderDetails() {
         <div
           className="
         rounded-2xl
-        border
-        border-white/10
-        bg-white/5
+        glass-card
         p-5
       "
         >
@@ -226,9 +243,7 @@ export default function FolderDetails() {
         <div
           className="
         rounded-2xl
-        border
-        border-white/10
-        bg-white/5
+        glass-card
         p-5
       "
         >
@@ -262,7 +277,8 @@ export default function FolderDetails() {
     border-white/10
     bg-white/5
     backdrop-blur-xl
-    p-6
+    p-5
+    md:p-6
   "
     >
       <div className="mb-6 flex items-center justify-between">
@@ -324,9 +340,10 @@ export default function FolderDetails() {
           className="
         grid
         grid-cols-1
-        gap-6
+        sm:grid-cols-2
         md:grid-cols-3
-        xl:grid-cols-4
+        lg:grid-cols-4
+        gap-6
       "
         >
           {files.map((file) => (
@@ -339,6 +356,8 @@ export default function FolderDetails() {
               onDownload={
                 handleDownload
               }
+              selected={selectedFiles.includes(file._id)}
+              onSelect={handleSelectFile}
             />
           ))}
         </div>

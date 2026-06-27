@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 
@@ -8,43 +9,55 @@ interface Props {
 export default function DashboardLayout({
   children,
 }: Props) {
-  return (
-    <div className="min-h-screen bg-[#030712] text-white">
-      <div className="flex">
-        {/* Sidebar */}
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    if (typeof window !== "undefined") {
+      return window.innerWidth >= 1024;
+    }
+    return true;
+  });
 
-        <Sidebar />
+  return (
+    <div className="min-h-screen bg-background-dark text-white font-sans selection:bg-brand-primary/20 selection:text-white">
+      <div className="flex">
+        {/* Sidebar Backdrop overlay on mobile */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden transition-opacity duration-300"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* Sidebar */}
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
         {/* Content Area */}
-
-        <div className="flex flex-1 flex-col min-h-screen lg:ml-72">
+        <div className={`flex flex-1 flex-col min-h-screen w-full overflow-hidden transition-all duration-300 ${sidebarOpen ? "lg:ml-72" : "lg:ml-0"}`}>
           {/* Navbar */}
-
           <div
             className="
               sticky
               top-0
-              z-40
+              z-30
               border-b
-              border-white/10
-              bg-[#030712]/80
+              border-white/5
+              bg-background-dark/80
               backdrop-blur-xl
             "
           >
-            <Navbar />
+            <Navbar onMenuClick={() => setSidebarOpen(true)} isSidebarOpen={sidebarOpen} />
           </div>
 
           {/* Main Content */}
-
           <main
             className="
               flex-1
               p-4
               md:p-6
               lg:p-8
+              w-full
             "
           >
-            <div className="max-w-400 mx-auto">
+            <div className="max-w-7xl mx-auto">
               {children}
             </div>
           </main>

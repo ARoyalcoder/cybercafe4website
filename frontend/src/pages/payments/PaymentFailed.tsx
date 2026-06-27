@@ -9,7 +9,11 @@ import { Link } from "react-router-dom";
 
 export default function PaymentFailed() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-red-50 via-white to-rose-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#080B14] flex items-center justify-center p-6 relative overflow-hidden font-sans">
+      {/* Decorative Blur Blobs */}
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-violet-600/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-red-500/10 rounded-full blur-[110px] pointer-events-none" />
+
       <motion.div
         initial={{
           opacity: 0,
@@ -25,33 +29,36 @@ export default function PaymentFailed() {
         className="
           max-w-md
           w-full
-        bg-white/5
+          bg-white/5
+          backdrop-blur-xl
           rounded-4xl
           shadow-2xl
           border
-          border-red-100
+          border-white/10
           p-8
           text-center
+          relative
+          z-10
         "
       >
         {/* Icon */}
 
         <div className="flex justify-center">
-          <div className="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center">
+          <div className="w-24 h-24 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
             <XCircle
               size={60}
-              className="text-red-600"
+              className="text-red-400"
             />
           </div>
         </div>
 
         {/* Content */}
 
-        <h1 className="text-3xl font-bold text-gray-900 mt-6">
+        <h1 className="text-3xl font-bold text-white mt-6 tracking-tight">
           Payment Failed
         </h1>
 
-        <p className="text-gray-500 mt-3">
+        <p className="text-slate-400 mt-3 text-sm leading-relaxed">
           We couldn't process your payment.
           Please verify your payment details
           and try again.
@@ -59,8 +66,8 @@ export default function PaymentFailed() {
 
         {/* Error Card */}
 
-        <div className="mt-6 bg-red-50 border border-red-100 rounded-2xl p-4">
-          <p className="text-sm text-red-700">
+        <div className="mt-6 bg-red-500/10 border border-red-500/20 rounded-2xl p-4">
+          <p className="text-sm text-red-400">
             Your transaction was not completed.
             No amount has been deducted from
             your account.
@@ -81,10 +88,10 @@ export default function PaymentFailed() {
               bg-red-600
               hover:bg-red-700
               text-white
-              py-3
+              py-3.5
               rounded-2xl
               font-semibold
-              transition
+              transition-all
             "
           >
             <RefreshCw size={18} />
@@ -100,13 +107,15 @@ export default function PaymentFailed() {
               justify-center
               gap-2
               border
-              border-gray-200
-              hover:bg-gray-50
-              py-3
+              border-white/10
+              bg-white/5
+              hover:bg-white/10
+              py-3.5
               rounded-2xl
               font-semibold
-              text-gray-700
-              transition
+              text-slate-300
+              hover:text-white
+              transition-all
             "
           >
             <ArrowLeft size={18} />
@@ -116,7 +125,7 @@ export default function PaymentFailed() {
 
         {/* Footer */}
 
-        <p className="text-xs text-gray-400 mt-6">
+        <p className="text-[11px] text-slate-500 mt-6">
           If the issue persists, contact support.
         </p>
       </motion.div>

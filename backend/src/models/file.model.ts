@@ -51,6 +51,8 @@ const fileSchema =
         }
     );
 
+fileSchema.index({ folder: 1, createdAt: -1 });
+
 export const File =
     mongoose.model(
         "File",

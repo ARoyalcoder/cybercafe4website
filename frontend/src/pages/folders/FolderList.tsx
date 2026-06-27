@@ -12,7 +12,6 @@ import FolderCard from "../../components/folders/FolderCard";
 import DeleteFoldersModal from "../../components/folders/DeleteFoldersModal";
 
 import FolderHeader from "./FolderHeader";
-import FolderBulkActions from "./FolderBulkActions";
 
 import {
   getFolders,
@@ -30,6 +29,8 @@ export default function FolderList() {
     selectedFolders,
     setSelectedFolders,
   ] = useState<string[]>([]);
+
+  const [isBulkMode, setIsBulkMode] = useState(false);
 
   const [isDeleting, setIsDeleting] =
     useState(false);
@@ -87,17 +88,23 @@ export default function FolderList() {
         )
     );
 
-  const toggleSelectAll =
-    () => {
-      setSelectedFolders(
-        allSelected
-          ? []
-          : filteredFolders.map(
-            (folder) =>
-              folder._id
-          )
-      );
-    };
+  const handleStartBulkMode = () => {
+    setIsBulkMode(true);
+    setSelectedFolders([]);
+  };
+
+  const toggleSelectAll = () => {
+    setSelectedFolders(
+      allSelected
+        ? []
+        : filteredFolders.map((folder) => folder._id)
+    );
+  };
+
+  const handleCancelBulkMode = () => {
+    setIsBulkMode(false);
+    setSelectedFolders([]);
+  };
 
   const handleBulkDelete =
     async () => {
@@ -129,9 +136,7 @@ export default function FolderList() {
           "Folders deleted successfully"
         );
 
-        setSelectedFolders(
-          []
-        );
+        handleCancelBulkMode();
 
         setShowDeleteModal(
           false
@@ -154,36 +159,22 @@ export default function FolderList() {
 
   return (<DashboardLayout> <div className="max-w-7xl mx-auto">
     <FolderHeader
-      allSelected={
-        allSelected
-      }
-      hasFolders={
-        filteredFolders.length >
-        0
-      }
-      onToggleSelectAll={
-        toggleSelectAll
-      }
+      allSelected={allSelected}
+      hasFolders={filteredFolders.length > 0}
+      onToggleSelectAll={toggleSelectAll}
+      isBulkMode={isBulkMode}
+      onCancelBulkMode={handleCancelBulkMode}
+      selectedCount={selectedFolders.length}
+      onDeleteClick={() => setShowDeleteModal(true)}
+      onStartBulkMode={handleStartBulkMode}
     />
-
 
     <SearchBar
       value={search}
       onChange={setSearch}
     />
 
-    <FolderBulkActions
-      count={
-        selectedFolders.length
-      }
-      onDelete={() =>
-        setShowDeleteModal(
-          true
-        )
-      }
-    />
-
-    <div className="grid sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-5 gap-6 mt-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 mt-8">
       {filteredFolders.length >
         0 ? (
         filteredFolders.map(
@@ -201,6 +192,7 @@ export default function FolderList() {
               onSelect={
                 handleSelectFolder
               }
+              isBulkMode={isBulkMode}
             />
           )
         )

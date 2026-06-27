@@ -7,9 +7,9 @@ import { Payment } from "../models/payment.model.js";
 
 const PLAN_PRICES = {
 
-    plus: 15,
-    prime: 35,
-    pro: 99,
+    plus: 7,
+    prime: 15,
+    pro: 35,
 };
 
 export const createOrder = async (

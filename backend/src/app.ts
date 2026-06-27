@@ -3,6 +3,9 @@ import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
 import cookieParser from "cookie-parser";
+import morgan from "morgan";
+import mongoose from "mongoose";
+import { isRedisConnected } from "./config/redis.js";
 
 /* Config */
 import passport from "./config/passport.js";
@@ -26,6 +29,7 @@ const app = express();
 /*                               Security Layer                               */
 /* -------------------------------------------------------------------------- */
 
+app.use(morgan("combined"));
 app.use(helmet());
 app.use(limiter);
 app.use(compression());
@@ -65,6 +69,17 @@ app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
     message: "API Working",
+  });
+});
+
+app.get("/api/health", (_req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.status(dbConnected ? 200 : 500).json({
+    success: dbConnected,
+    uptime: process.uptime(),
+    timestamp: Date.now(),
+    database: dbConnected ? "healthy" : "unhealthy",
+    redis: isRedisConnected ? "healthy" : "unhealthy",
   });
 });
 

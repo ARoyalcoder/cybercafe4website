@@ -10,7 +10,10 @@ const userSchema = new mongoose.Schema(
       index: true,
     },
 
-    googleId: String,
+    googleId: {
+      type: String,
+      index: true,
+    },
 
     slug: {
       type: String,
