@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   LogOut,
   X,
+  GitMerge,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../../api/authApi";
@@ -25,6 +26,11 @@ const menuItems = [
     name: "Folders",
     path: "/folders",
     icon: Folder,
+  },
+  {
+    name: "Merge PDF",
+    path: "/merge-pdf",
+    icon: GitMerge,
   },
   {
     name: "Subscription",

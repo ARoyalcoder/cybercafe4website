@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import compression from "compression";
 import cookieParser from "cookie-parser";
+// @ts-ignore
 import morgan from "morgan";
 import mongoose from "mongoose";
 import { isRedisConnected } from "./config/redis.js";
@@ -30,7 +31,7 @@ const app = express();
 
 app.use(morgan("combined"));
 app.use(helmet());
-app.use(limiter);
+// app.use(limiter);
 app.use(compression());
 
 app.use(

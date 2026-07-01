@@ -107,39 +107,8 @@ export const verifyPayment = async (
                 message: "Invalid plan",
             });
         }
-        await Subscription.findOneAndUpdate(
-            {
-                user: req.user._id,
-            },
-            {
-                plan,
-                status: "active",
-            },
-            {
-               returnDocument: "after",
-            }
-        );
-
-        await Payment.create({
-            user: req.user._id,
-
-            amount,
-
-            plan,
-
-            paymentId:
-                razorpay_payment_id,
-
-            orderId:
-                razorpay_order_id,
-
-            status: "success",
-        });
         const expiryDate = new Date();
-
-        expiryDate.setMonth(
-            expiryDate.getMonth() + 1
-        );
+        expiryDate.setMonth(expiryDate.getMonth() + 1);
 
         await Subscription.findOneAndUpdate(
             {
@@ -149,8 +118,21 @@ export const verifyPayment = async (
                 plan,
                 status: "active",
                 expiresAt: expiryDate,
+                uploadCount: 0,
+            },
+            {
+               returnDocument: "after",
             }
         );
+
+        await Payment.create({
+            user: req.user._id,
+            amount,
+            plan,
+            paymentId: razorpay_payment_id,
+            orderId: razorpay_order_id,
+            status: "success",
+        });
         return res.status(200).json({
             success: true,
             message:

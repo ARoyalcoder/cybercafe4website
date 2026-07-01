@@ -20,6 +20,13 @@ export default function SubscriptionPage() {
 
   const plans = [
     {
+      name: "free",
+      price: 0,
+      storage: "60 MB",
+      uploads: "50 Uploads",
+      time: "One-Time",
+    },
+    {
       name: "plus",
       price: 7,
       storage: "1 GB",

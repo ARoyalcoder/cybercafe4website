@@ -20,7 +20,7 @@ const PaymentFailed = lazy(() => import("../pages/payments/PaymentFailed"));
 const PublicUpload = lazy(() => import("../pages/public/PublicUpload"));
 const QrPage = lazy(() => import("../pages/qr/QrPage"));
 const LandingPage = lazy(() => import("../pages/landing/LandingPage"));
- 
+const MergePdfPage = lazy(() => import("../pages/pdf/MergePdfPage"));
 
 export default function AppRoutes() {
     return (
@@ -114,6 +114,14 @@ export default function AppRoutes() {
                     element={
                         <ProtectedRoute>
                             <QrPage />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/merge-pdf"
+                    element={
+                        <ProtectedRoute>
+                            <MergePdfPage />
                         </ProtectedRoute>
                     }
                 />

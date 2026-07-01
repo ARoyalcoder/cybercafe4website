@@ -35,19 +35,23 @@ export const checkSubscription = asyncHandler(
       new Date(subscription.expiresAt) <
         new Date()
     ) {
-      await Subscription.findByIdAndUpdate(
+      const updatedSub = await Subscription.findByIdAndUpdate(
         subscription._id,
         {
           plan: "free",
-          status: "expired",
+          status: "active",
+          expiresAt: null,
           uploadCount: 0,
-        }
+        },
+        { new: true }
       );
 
-      throw new ApiError(
-        403,
-        "Subscription expired. Please renew."
-      );
+      if (updatedSub) {
+        subscription.plan = "free";
+        subscription.status = "active";
+        subscription.expiresAt = null;
+        subscription.uploadCount = 0;
+      }
     }
 
     const plan =

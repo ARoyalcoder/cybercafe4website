@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { Folder } from "../models/folder.model.js";
 import { File } from "../models/file.model.js";
+import { Subscription } from "../models/subscription.model.js";
 import { supabase } from "../config/supabase.js";
 import { cacheGet, cacheSet, cacheInvalidateFolder, cacheInvalidateUser } from "../utils/cache.js";
 import { logger } from "../utils/logger.js";
@@ -221,6 +222,21 @@ export const deleteFolder = async (
       }
     }
 
+    // Safely update subscription usage
+    const totalSizeDeduct = files.reduce((sum, f) => sum + (f.fileSize || 0), 0);
+    const totalFilesCount = files.length;
+    if (totalFilesCount > 0) {
+      const sub = await Subscription.findOne({ user: req.user._id });
+      if (sub) {
+        const newStorageUsed = Math.max(0, sub.storageUsed - totalSizeDeduct);
+        const newUploadCount = Math.max(0, sub.uploadCount - totalFilesCount);
+        await Subscription.findByIdAndUpdate(sub._id, {
+          storageUsed: newStorageUsed,
+          uploadCount: newUploadCount
+        });
+      }
+    }
+
     // Delete File Documents
     await File.deleteMany({
       folder: folder._id,
@@ -301,6 +317,21 @@ export const deleteMultipleFolders =
             success: false,
             message:
               "Failed to delete storage files",
+          });
+        }
+      }
+
+      // Safely update subscription usage
+      const totalSizeDeduct = files.reduce((sum, f) => sum + (f.fileSize || 0), 0);
+      const totalFilesCount = files.length;
+      if (totalFilesCount > 0) {
+        const sub = await Subscription.findOne({ user: req.user._id });
+        if (sub) {
+          const newStorageUsed = Math.max(0, sub.storageUsed - totalSizeDeduct);
+          const newUploadCount = Math.max(0, sub.uploadCount - totalFilesCount);
+          await Subscription.findByIdAndUpdate(sub._id, {
+            storageUsed: newStorageUsed,
+            uploadCount: newUploadCount
           });
         }
       }

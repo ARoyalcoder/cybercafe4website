@@ -26,60 +26,57 @@ export default function FileList({
 
       <div
         className="
-    max-h-80
-    overflow-y-auto
-    space-y-3
-    pr-2
-
-    scrollbar-thin
-    scrollbar-thumb-slate-600
-    scrollbar-track-transparent
-  "
-      >        {files.map(
-        (
-          file,
-          index
-        ) => {
-          const isImage =
-            file.type.startsWith(
-              "image"
-            );
+          max-h-80
+          overflow-y-auto
+          space-y-2
+          pr-2
+          scrollbar-thin
+          scrollbar-thumb-slate-600
+          scrollbar-track-transparent
+        "
+      >
+        {files.map((file, index) => {
+          const isImage = file.type.startsWith("image");
 
           return (
             <div
               key={`${file.name}-${index}`}
               className="
-                  flex
-                  items-center
-                  justify-between
-                  rounded-2xl
-                  border
-                  border-white/10
-                  bg-white/5
-                  p-4
-                "
+                flex
+                items-center
+                justify-between
+                rounded-xl
+                sm:rounded-2xl
+                border
+                border-white/10
+                bg-white/5
+                p-2.5
+                sm:p-4
+              "
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <div
                   className="
-                      flex
-                      h-10
-                      w-10
-                      items-center
-                      justify-center
-                      rounded-xl
-                      bg-white/5
-                    "
+                    flex
+                    h-8
+                    w-8
+                    sm:h-10
+                    sm:w-10
+                    items-center
+                    justify-center
+                    rounded-lg
+                    sm:rounded-xl
+                    bg-white/5
+                    shrink-0
+                  "
                 >
                   {isImage ? (
                     <Image
-                      size={18}
-                      className="text-cyan-400"
+                      className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-cyan-400"
                     />
                   ) : (
                     <FileText
-                      size={18}
-                      className="text-violet-400"
+                      className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-violet-400"
                     />
                   )}
                 </div>
@@ -87,46 +84,42 @@ export default function FileList({
                 <div className="min-w-0">
                   <p
                     className="
-                        truncate
-                        text-sm
-                        font-medium
-                        text-white
-                      "
+                      truncate
+                      text-xs
+                      sm:text-sm
+                      font-medium
+                      text-white
+                    "
                   >
                     {file.name}
                   </p>
 
-                  <p className="text-xs text-slate-500">
-                    {(
-                      file.size /
-                      1024 /
-                      1024
-                    ).toFixed(2)}{" "}
-                    MB
+                  <p className="text-[10px] sm:text-xs text-slate-500">
+                    {(file.size / 1024 / 1024).toFixed(2)} MB
                   </p>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() =>
-                  onRemove(index)
-                }
+                onClick={() => onRemove(index)}
                 className="
-                    rounded-xl
-                    p-2
-                    text-slate-400
-                    transition
-                    hover:bg-red-500/10
-                    hover:text-red-400
-                  "
+                  rounded-lg
+                  sm:rounded-xl
+                  p-1.5
+                  sm:p-2
+                  text-slate-400
+                  transition
+                  hover:bg-red-500/10
+                  hover:text-red-400
+                  shrink-0
+                "
               >
-                <X size={16} />
+                <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
             </div>
           );
-        }
-      )}
+        })}
       </div>
     </div>
   );

@@ -79,6 +79,26 @@ export const uploadCustomerFile = async (
       });
     }
 
+    // Check expiry
+    if (
+      subscription.expiresAt &&
+      new Date(subscription.expiresAt) < new Date()
+    ) {
+      await Subscription.findByIdAndUpdate(
+        subscription._id,
+        {
+          plan: "free",
+          status: "active",
+          expiresAt: null,
+          uploadCount: 0,
+        }
+      );
+      subscription.plan = "free";
+      subscription.status = "active";
+      subscription.expiresAt = null as any;
+      subscription.uploadCount = 0;
+    }
+
     const limits =
       PLAN_LIMITS[
       subscription.plan.toLowerCase() as keyof typeof PLAN_LIMITS

@@ -1,7 +1,7 @@
 export const PLAN_LIMITS = {
   free: {
     storage: 60,
-    uploads: 10,
+    uploads: 50,
   },
 
   plus: {

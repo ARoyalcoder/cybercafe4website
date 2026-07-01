@@ -92,8 +92,32 @@ export default function FolderCard({
           navigate(`/folders/${folder._id}`);
         }
       }}
-      className="block cursor-pointer focus:outline-none"
+      className="block cursor-pointer focus:outline-none pt-3 relative"
     >
+      {/* Folder Tab */}
+      <div
+        className={`
+          absolute
+          top-0
+          left-5
+          h-[13px]
+          w-28
+          rounded-t-xl
+          border-t
+          border-x
+          backdrop-blur-xl
+          transition-all
+          duration-300
+          z-0
+          ${selected
+            ? "bg-amber-500/25! border-amber-500!"
+            : !isOpened
+              ? "bg-amber-500/10! border-amber-500/40!"
+              : "bg-white/2! border-white/5!"
+          }
+        `}
+      />
+
       <div
         className={`
           group
@@ -103,9 +127,26 @@ export default function FolderCard({
           transition-all
           duration-300
           ${selected
-            ? "bg-violet-500/15! border-violet-500! shadow-[0_0_20px_rgba(139,92,246,0.25)]"
+            ? "bg-amber-500/15! border-amber-500! shadow-[0_0_20px_rgba(245,158,11,0.25)]"
             : !isOpened
-              ? "bg-cyan-500/5! border-cyan-500/40! shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+              ? "bg-amber-500/5! border-amber-500/40! shadow-[0_0_20px_rgba(245,158,11,0.15)]"
+              : "bg-white/2! border-white/5!"
+          }
+        `}
+      />
+
+      <div
+        className={`
+          group
+          rounded-3xl
+          overflow-hidden
+          glass-card
+          transition-all
+          duration-300
+          ${selected
+            ? "bg-amber-500/15! border-amber-500! shadow-[0_0_20px_rgba(245,158,11,0.25)]"
+            : !isOpened
+              ? "bg-amber-500/5! border-amber-500/40! shadow-[0_0_20px_rgba(245,158,11,0.15)]"
               : "bg-white/2! border-white/5!"
           }
         `}
@@ -115,9 +156,9 @@ export default function FolderCard({
           className="
             h-1
             bg-linear-to-r
-            from-violet-500
-            via-blue-500
-            to-cyan-500
+            from-amber-500
+            via-yellow-400
+            to-amber-600
           "
         />
 
@@ -136,10 +177,10 @@ export default function FolderCard({
                   transition-colors
                   duration-300
                   ${selected
-                    ? "bg-violet-500/20"
+                    ? "bg-amber-500/30"
                     : !isOpened
-                      ? "bg-cyan-500/20"
-                      : "bg-white/5"
+                      ? "bg-amber-500/20"
+                      : "bg-amber-500/10"
                   }
                 `}
               >
@@ -149,10 +190,10 @@ export default function FolderCard({
                     transition-colors
                     duration-300
                     ${selected
-                      ? "text-violet-400"
+                      ? "text-amber-400"
                       : !isOpened
-                        ? "text-cyan-400"
-                        : "text-slate-400"
+                        ? "text-amber-300 animate-pulse"
+                        : "text-amber-500/80"
                     }
                   `}
                 />
@@ -267,7 +308,7 @@ export default function FolderCard({
               justify-between
             "
           >
-            <span className="text-sm font-medium text-violet-400">
+            <span className="text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
               Open Folder
             </span>
 

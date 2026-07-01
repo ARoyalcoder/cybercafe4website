@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import {
   X,
   Download,
+  Printer,
 } from "lucide-react";
 
 interface FileItem {
@@ -150,6 +151,72 @@ function FilePreviewModal({
       }
     }, [file]);
 
+  const handlePrint =
+    useCallback(async () => {
+      if (!file) return;
+
+      try {
+        const response =
+          await fetch(
+            file.fileUrl
+          );
+
+        const blob =
+          await response.blob();
+
+        const url =
+          URL.createObjectURL(
+            blob
+          );
+
+        const iframe =
+          document.createElement(
+            "iframe"
+          );
+
+        iframe.style.position =
+          "fixed";
+        iframe.style.right = "0";
+        iframe.style.bottom = "0";
+        iframe.style.width = "0";
+        iframe.style.height = "0";
+        iframe.style.border = "0";
+        iframe.src = url;
+
+        document.body.appendChild(
+          iframe
+        );
+
+        iframe.onload = () => {
+          iframe.contentWindow?.focus();
+          iframe.contentWindow?.print();
+          
+          setTimeout(() => {
+            document.body.removeChild(
+              iframe
+            );
+            URL.revokeObjectURL(
+              url
+            );
+          }, 10000);
+        };
+      } catch (error) {
+        console.error(
+          "Print failed:",
+          error
+        );
+
+        const win = window.open(
+          file.fileUrl,
+          "_blank"
+        );
+        if (win) {
+          win.focus();
+          win.print();
+        }
+      }
+    }, [file]);
+
   if (!file) return null;
 
   return (
@@ -233,6 +300,31 @@ function FilePreviewModal({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="
+              inline-flex
+              items-center
+              gap-2
+              rounded-xl
+              border
+              border-white/10
+              bg-white/5
+              px-4
+              py-2.5
+              text-white
+              transition-all
+              hover:bg-white/10
+              hover:border-white/20
+            "
+            >
+              <Printer
+                size={16}
+              />
+              Print
+            </button>
+
             <button
               type="button"
               onClick={

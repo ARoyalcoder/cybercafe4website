@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Fetch base API URL from environment variables, fallback to local host
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL,
   timeout: 20000, // 20 seconds timeout to prevent hanging connections
   headers: {
     "Content-Type": "application/json",

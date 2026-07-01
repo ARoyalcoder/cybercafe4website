@@ -62,6 +62,9 @@ export default function PublicUpload() {
           `/public/upload/${slug}`,
           formData,
           {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
             onUploadProgress: (
               event
             ) => {

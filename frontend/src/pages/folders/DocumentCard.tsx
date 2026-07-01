@@ -164,7 +164,7 @@ function DocumentCard({
     );
   }, [file.fileType, file.fileName]);
 
-  const { thumbnail: pdfThumbnail, loading: pdfLoading, error: pdfError } = usePdfThumbnail(
+  const { thumbnail: pdfThumbnail, loading: pdfLoading } = usePdfThumbnail(
     file._id,
     file.fileUrl,
     isPdf

@@ -21,6 +21,8 @@ export default function PlanCard({
     plan.name.toLowerCase() ===
     currentPlan?.toLowerCase();
 
+  const isFree = plan.name.toLowerCase() === "free";
+
   return (
     <div
       className={`
@@ -170,6 +172,7 @@ export default function PlanCard({
       <button
         disabled={
           isCurrent ||
+          (isFree && !isCurrent) ||
           loadingPlan === plan.name
         }
         onClick={() =>
@@ -184,7 +187,7 @@ export default function PlanCard({
           transition-all
 
           ${
-            isCurrent
+            isCurrent || (isFree && !isCurrent)
               ? `
                 bg-white/10
                 text-slate-400
@@ -203,6 +206,8 @@ export default function PlanCard({
       >
         {isCurrent
           ? "Current Plan"
+          : (isFree && !isCurrent)
+          ? "One-Time Offer"
           : loadingPlan ===
             plan.name
           ? "Processing..."
