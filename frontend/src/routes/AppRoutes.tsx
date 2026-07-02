@@ -24,7 +24,11 @@ const MergePdfPage = lazy(() => import("../pages/pdf/MergePdfPage"));
 
 export default function AppRoutes() {
     return (
-        <Suspense fallback={<Loader />}>
+        <Suspense fallback={
+            <div className="min-h-screen w-full flex items-center justify-center bg-[#030712]">
+                <Loader />
+            </div>
+        }>
             <Routes>
                 <Route
                     path="/"

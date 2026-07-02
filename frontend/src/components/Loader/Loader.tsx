@@ -37,6 +37,12 @@ const Loader = () => {
 }
 
 const StyledWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+
   .loader {
     --duration: 3s;
     --primary: rgba(39, 94, 254, 1);
