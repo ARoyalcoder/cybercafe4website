@@ -20,7 +20,7 @@ function App() {
   useEffect(() => {
     const fetchHealth = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/health");
+        const response = await fetch("https://cybercafe4website.onrender.com /api/health");
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }

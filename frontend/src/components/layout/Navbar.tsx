@@ -73,7 +73,7 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
             {getPageTitle()}
           </h2>
 
-          <p className="text-xs md:text-sm text-neutral-500">
+          <p className="hidden sm:block text-xs md:text-sm text-neutral-500">
             Welcome back,{" "}
             {user?.name || "User"}
           </p>
@@ -151,6 +151,7 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
               top-16
               w-72
               md:w-96
+              max-w-[calc(100vw-32px)]
               overflow-hidden
               rounded-3xl
               border

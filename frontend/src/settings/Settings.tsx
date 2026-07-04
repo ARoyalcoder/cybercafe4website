@@ -122,8 +122,8 @@ export default function Settings() {
           {/* Body */}
 
           <div className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-4">
                 <div
                   className="
                   w-14
@@ -135,6 +135,7 @@ export default function Settings() {
                   justify-center
                   border
                   border-emerald-100
+                  shrink-0
                 "
                 >
                   <Upload
@@ -165,11 +166,14 @@ export default function Settings() {
                 inline-flex
                 h-8
                 w-16
+                shrink-0
                 items-center
                 rounded-full
                 transition-all
                 duration-300
                 cursor-pointer
+                self-end
+                sm:self-auto
 
                 ${uploadEnabled
                     ? "bg-emerald-600"
