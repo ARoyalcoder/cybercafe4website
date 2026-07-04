@@ -10,7 +10,7 @@ export default function ProtectedRoute({
 
   if (!token) {
     return (
-      <Navigate to="" />
+      <Navigate to="/login" />
     );
   }
 
