@@ -302,20 +302,20 @@ export default function MergePdfPage() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-[#030712] relative overflow-hidden font-sans">
+      <div className="min-h-screen bg-[#f8f9fa] relative overflow-hidden font-sans">
         {/* Glow Blobs */}
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-violet-600/10 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-amber-600/5 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-amber-750/5 rounded-full blur-[110px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto p-4 md:p-6 relative z-10">
           {/* Header */}
           <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h2 className="text-3xl font-bold text-white tracking-tight flex items-center gap-2">
-                <Layers className="text-violet-400" size={28} />
+              <h2 className="text-3xl font-extrabold text-neutral-900 tracking-tight flex items-center gap-2">
+                <Layers className="text-amber-700" size={28} />
                 Merge PDF Documents
               </h2>
-              <p className="mt-2 text-slate-400 text-sm">
+              <p className="mt-2 text-zinc-550 text-sm">
                 Arrange, adjust page ranges, and merge multiple PDFs into a single file directly in your browser.
               </p>
             </div>
@@ -323,7 +323,7 @@ export default function MergePdfPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setSelectModalOpen(true)}
-                className="px-5 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 font-semibold text-sm flex items-center gap-2 text-slate-300 hover:text-white transition-all duration-300"
+                className="px-5 py-3 rounded-2xl bg-white border border-zinc-200 hover:bg-zinc-50 font-bold text-sm flex items-center gap-2 text-neutral-850 shadow-xs transition-all duration-300 cursor-pointer"
               >
                 <Plus size={16} />
                 Select from Dashboard
@@ -338,34 +338,34 @@ export default function MergePdfPage() {
               <div
                 {...getRootProps()}
                 className={`
-                  border-2 border-dashed rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 backdrop-blur-xl flex flex-col items-center justify-center min-h-[200px]
+                  border-2 border-dashed rounded-3xl p-8 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center min-h-[200px]
                   ${
                     isDragActive
-                      ? "border-violet-500 bg-violet-500/10"
-                      : "border-white/10 bg-white/5 hover:bg-white/8 hover:border-white/20"
+                      ? "border-amber-750 bg-amber-50"
+                      : "border-zinc-200 bg-white hover:border-zinc-350 hover:bg-zinc-50/50 shadow-sm"
                   }
                 `}
               >
                 <input {...getInputProps()} />
-                <div className="h-16 w-16 rounded-2xl bg-violet-500/10 flex items-center justify-center mb-4">
-                  <Upload className="text-violet-400" size={28} />
+                <div className="h-16 w-16 rounded-2xl bg-amber-50 flex items-center justify-center mb-4 border border-amber-100">
+                  <Upload className="text-amber-700" size={28} />
                 </div>
-                <p className="font-semibold text-white">Drag & drop your PDFs here, or click to upload</p>
-                <p className="text-xs text-slate-400 mt-2">Only PDF documents are accepted</p>
+                <p className="font-bold text-neutral-850">Drag & drop your PDFs here, or click to upload</p>
+                <p className="text-xs text-zinc-500 mt-2">Only PDF documents are accepted</p>
               </div>
 
               {/* PDF Queue */}
-              <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
+              <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="font-bold text-white text-lg">Documents to Merge</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">{queue.length} files selected</p>
+                    <h3 className="font-bold text-neutral-900 text-lg">Documents to Merge</h3>
+                    <p className="text-xs text-zinc-500 mt-0.5">{queue.length} files selected</p>
                   </div>
 
                   {queue.length > 0 && (
                     <button
                       onClick={clearQueue}
-                      className="text-xs font-semibold text-rose-400 hover:text-rose-300 transition"
+                      className="text-xs font-bold text-rose-600 hover:text-rose-700 transition cursor-pointer"
                     >
                       Clear Queue
                     </button>
@@ -374,8 +374,8 @@ export default function MergePdfPage() {
 
                 {queue.length === 0 ? (
                   <div className="text-center py-12">
-                    <p className="text-slate-400">No PDF files in the queue.</p>
-                    <p className="text-xs text-slate-500 mt-2">
+                    <p className="text-zinc-500">No PDF files in the queue.</p>
+                    <p className="text-xs text-zinc-400 mt-2">
                       Upload from your device or select existing PDFs from your dashboard using the buttons above.
                     </p>
                   </div>
@@ -392,26 +392,26 @@ export default function MergePdfPage() {
                           group relative flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 select-none
                           ${
                             draggedIndex === index
-                              ? "bg-violet-500/10 border-violet-500/40 opacity-50"
-                              : "bg-white/5 border-white/5 hover:bg-white/8 hover:border-white/10"
+                              ? "bg-amber-50 border-amber-600/45 opacity-50"
+                              : "bg-zinc-50/50 border-zinc-150 hover:bg-zinc-50 hover:border-zinc-250"
                           }
                         `}
                       >
                         <div className="flex items-center gap-4 min-w-0">
                           {/* Order index */}
-                          <div className="h-7 w-7 rounded-lg bg-white/5 flex items-center justify-center text-xs font-bold text-slate-400 group-hover:bg-violet-500/20 group-hover:text-violet-400 transition-colors">
+                          <div className="h-7 w-7 rounded-lg bg-white border border-zinc-205 flex items-center justify-center text-xs font-bold text-zinc-500 group-hover:bg-amber-50 group-hover:text-amber-800 transition-colors">
                             {index + 1}
                           </div>
 
-                          <div className="h-10 w-10 rounded-xl bg-violet-500/10 flex items-center justify-center shrink-0">
-                            <FileText size={20} className="text-violet-400" />
+                          <div className="h-10 w-10 rounded-xl bg-amber-50 flex items-center justify-center shrink-0 border border-amber-100">
+                            <FileText size={20} className="text-amber-700" />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="font-semibold text-sm truncate text-white" title={item.name}>
+                            <p className="font-bold text-sm truncate text-neutral-850" title={item.name}>
                               {item.name}
                             </p>
-                            <div className="flex items-center gap-3 mt-1 text-xs text-slate-400">
+                            <div className="flex items-center gap-3 mt-1 text-xs text-zinc-500">
                               <span>{formatSize(item.size)}</span>
                               <span>•</span>
                               <span className="capitalize">{item.source} source</span>
@@ -424,7 +424,7 @@ export default function MergePdfPage() {
                           {/* Preview Button */}
                           <button
                             onClick={() => setPreviewFile(item)}
-                            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition"
+                            className="p-2 text-zinc-550 hover:text-neutral-800 rounded-xl hover:bg-zinc-100 transition cursor-pointer"
                             title="Preview PDF"
                           >
                             <Maximize2 size={15} />
@@ -434,7 +434,7 @@ export default function MergePdfPage() {
                           <button
                             onClick={() => moveUp(index)}
                             disabled={index === 0}
-                            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent transition"
+                            className="p-2 text-zinc-550 hover:text-neutral-800 rounded-xl hover:bg-zinc-100 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
                             title="Move Up"
                           >
                             <ArrowUp size={15} />
@@ -443,7 +443,7 @@ export default function MergePdfPage() {
                           <button
                             onClick={() => moveDown(index)}
                             disabled={index === queue.length - 1}
-                            className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent transition"
+                            className="p-2 text-zinc-550 hover:text-neutral-800 rounded-xl hover:bg-zinc-100 disabled:opacity-30 disabled:hover:bg-transparent transition cursor-pointer"
                             title="Move Down"
                           >
                             <ArrowDown size={15} />
@@ -451,7 +451,7 @@ export default function MergePdfPage() {
 
                           <button
                             onClick={() => removeItem(item.id)}
-                            className="p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/15 rounded-xl transition"
+                            className="p-2 text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition cursor-pointer"
                             title="Remove file"
                           >
                             <Trash2 size={15} />
@@ -467,40 +467,40 @@ export default function MergePdfPage() {
             {/* Right Options Sidebar */}
             <div className="space-y-6">
               {/* Stats Panel */}
-              <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-                <h3 className="font-bold text-white text-lg mb-4 flex items-center gap-2">
-                  <Sparkles className="text-violet-400" size={18} />
+              <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <h3 className="font-bold text-neutral-900 text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="text-amber-700" size={18} />
                   Queue Summary
                 </h3>
 
                 <div className="space-y-4 text-sm">
-                  <div className="flex justify-between items-center py-2 border-b border-white/5">
-                    <span className="text-slate-400">Total PDF files:</span>
-                    <span className="font-semibold text-white">{queue.length}</span>
+                  <div className="flex justify-between items-center py-2 border-b border-zinc-100">
+                    <span className="text-zinc-500 font-medium">Total PDF files:</span>
+                    <span className="font-bold text-neutral-900">{queue.length}</span>
                   </div>
 
-                  <div className="flex justify-between items-center py-2 border-b border-white/5">
-                    <span className="text-slate-400">Estimated output size:</span>
-                    <span className="font-semibold text-white">{formatSize(totalSize)}</span>
+                  <div className="flex justify-between items-center py-2 border-b border-zinc-100">
+                    <span className="text-zinc-500 font-medium">Estimated output size:</span>
+                    <span className="font-bold text-neutral-900">{formatSize(totalSize)}</span>
                   </div>
                 </div>
               </div>
 
               {/* Settings Panel */}
-              <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-                <h3 className="font-bold text-white text-lg mb-4 flex items-center gap-2">
-                  <Settings2 className="text-violet-400" size={18} />
+              <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <h3 className="font-bold text-neutral-900 text-lg mb-4 flex items-center gap-2">
+                  <Settings2 className="text-amber-700" size={18} />
                   Merge Settings
                 </h3>
 
                 <div className="space-y-4">
                   {/* Page ranges */}
                   <div className="space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-650">
                       <span>Page Range Options</span>
-                      <div className="relative group cursor-help text-slate-400">
+                      <div className="relative group cursor-help text-zinc-400">
                         <Info size={12} />
-                        <span className="absolute bottom-6 left-1/2 -translate-x-1/2 w-48 p-2 text-[10px] bg-slate-800 text-white rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity leading-normal z-50">
+                        <span className="absolute bottom-6 left-1/2 -translate-x-1/2 w-48 p-2 text-[10px] bg-neutral-950 text-white rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity leading-normal z-50">
                           Use "all" to merge everything, or ranges like "1-3, 5" to extract specific pages.
                         </span>
                       </div>
@@ -510,22 +510,22 @@ export default function MergePdfPage() {
                       value={pageRange}
                       onChange={(e) => setPageRange(e.target.value)}
                       placeholder="e.g. all or 1-3, 5"
-                      className="w-full px-4 py-3 rounded-2xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 transition text-xs font-medium"
+                      className="w-full px-4 py-3 rounded-2xl border border-zinc-200 bg-white text-neutral-800 placeholder-zinc-400 focus:outline-none focus:border-amber-700 transition text-xs font-medium shadow-xs"
                     />
                   </div>
 
                   {/* Rotation options */}
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-slate-300">Rotate Pages (optional)</label>
+                    <label className="text-xs font-semibold text-zinc-650">Rotate Pages (optional)</label>
                     <select
                       value={rotation}
                       onChange={(e) => setRotation(Number(e.target.value))}
-                      className="w-full px-4 py-3 rounded-2xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-violet-500 transition text-xs"
+                      className="w-full px-4 py-3 rounded-2xl border border-zinc-200 bg-white text-neutral-850 focus:outline-none focus:border-amber-700 transition text-xs shadow-xs"
                     >
-                      <option value={0} className="bg-[#0B0F19] text-white">No rotation</option>
-                      <option value={90} className="bg-[#0B0F19] text-white">90° Clockwise</option>
-                      <option value={180} className="bg-[#0B0F19] text-white">180° Flip</option>
-                      <option value={270} className="bg-[#0B0F19] text-white">270° Counter-Clockwise</option>
+                      <option value={0} className="bg-white text-neutral-800">No rotation</option>
+                      <option value={90} className="bg-white text-neutral-800">90° Clockwise</option>
+                      <option value={180} className="bg-white text-neutral-800">180° Flip</option>
+                      <option value={270} className="bg-white text-neutral-800">270° Counter-Clockwise</option>
                     </select>
                   </div>
 
@@ -533,7 +533,7 @@ export default function MergePdfPage() {
                   <button
                     onClick={handleMergePDFs}
                     disabled={queue.length < 2 || merging}
-                    className="mt-4 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white py-3.5 rounded-2xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-violet-600/10"
+                    className="mt-4 w-full flex items-center justify-center gap-2 bg-neutral-950 text-white py-3.5 rounded-2xl font-bold hover:bg-neutral-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md cursor-pointer"
                   >
                     {merging ? (
                       <>
@@ -572,35 +572,35 @@ export default function MergePdfPage() {
 
       {/* Preview File Modal */}
       {previewFile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-[#0B0F19] text-white shadow-2xl flex flex-col h-[85vh]">
-            <div className="px-6 py-5 border-b border-white/5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-zinc-200 bg-white text-neutral-900 shadow-2xl flex flex-col h-[85vh]">
+            <div className="px-6 py-5 border-b border-zinc-200 flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold truncate max-w-md">{previewFile.name}</h3>
-                <p className="text-xs text-slate-400 mt-1">PDF File Preview</p>
+                <h3 className="text-lg font-bold truncate max-w-md text-neutral-900">{previewFile.name}</h3>
+                <p className="text-xs text-zinc-500 mt-1">PDF File Preview</p>
               </div>
               <button
                 onClick={() => setPreviewFile(null)}
-                className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition-all"
+                className="p-2 text-zinc-500 hover:text-neutral-950 rounded-xl hover:bg-zinc-150 transition-all cursor-pointer"
               >
                 <X size={20} />
               </button>
             </div>
-            <div className="flex-1 bg-black/40 p-4">
+            <div className="flex-1 bg-zinc-100 p-4">
               {previewFile.source === "local" && previewFile.fileObject ? (
                 <iframe
                   src={URL.createObjectURL(previewFile.fileObject)}
-                  className="w-full h-full rounded-2xl border-none"
+                  className="w-full h-full rounded-2xl border-none bg-white"
                   title="PDF Preview"
                 />
               ) : previewFile.source === "dashboard" && previewFile.fileUrl ? (
                 <iframe
                   src={previewFile.fileUrl}
-                  className="w-full h-full rounded-2xl border-none"
+                  className="w-full h-full rounded-2xl border-none bg-white"
                   title="PDF Preview"
                 />
               ) : (
-                <div className="flex items-center justify-center h-full text-slate-400">
+                <div className="flex items-center justify-center h-full text-zinc-550">
                   Preview not available
                 </div>
               )}

@@ -11,19 +11,19 @@ interface FAQItemProps {
 
 function FAQItem({ question, answer, isOpen, onClick }: FAQItemProps) {
   return (
-    <div className="border-b border-white/5 py-4">
+    <div className="border-b border-zinc-150 py-4">
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between py-4 text-left text-white hover:text-cyan-400 transition-colors focus:outline-none group cursor-pointer"
+        className="w-full flex items-center justify-between py-4 text-left text-neutral-900 hover:text-amber-800 transition-colors focus:outline-none group cursor-pointer"
       >
         <span className="text-base font-semibold flex items-center gap-3">
-          <HelpCircle size={18} className="text-violet-400 shrink-0 group-hover:scale-110 transition-transform" />
+          <HelpCircle size={18} className="text-amber-700 shrink-0 group-hover:scale-110 transition-transform" />
           {question}
         </span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className="text-slate-500 group-hover:text-white"
+          className="text-zinc-400 group-hover:text-neutral-800"
         >
           <ChevronDown size={20} />
         </motion.div>
@@ -38,7 +38,7 @@ function FAQItem({ question, answer, isOpen, onClick }: FAQItemProps) {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="pb-6 pr-6 text-sm text-slate-400 leading-relaxed pl-8">
+            <p className="pb-6 pr-6 text-sm text-zinc-500 leading-relaxed pl-8 font-medium">
               {answer}
             </p>
           </motion.div>
@@ -75,7 +75,7 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="py-24 border-t border-white/5 relative z-10">
+    <section id="faq" className="py-24 border-t border-zinc-200/60 relative z-10 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -86,13 +86,13 @@ export default function FAQ() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-400/10 border border-cyan-500/20 mb-4 inline-block">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-amber-805 bg-amber-50 border border-amber-200 mb-4 inline-block">
               F.A.Q
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
               Frequently Asked Questions
             </h2>
-            <p className="mt-4 text-base text-slate-400 leading-relaxed">
+            <p className="mt-4 text-base text-zinc-550 leading-relaxed font-medium">
               Find answers to common questions regarding storage limits, security encryption, sharing options, and subscription details.
             </p>
           </motion.div>
@@ -104,7 +104,7 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
-          className="border-t border-white/5 p-6 rounded-3xl bg-white/[0.01] border border-white/5 backdrop-blur-md"
+          className="p-6 rounded-3xl bg-white border border-zinc-200 shadow-sm"
         >
           {faqs.map((faq, idx) => (
             <FAQItem
@@ -116,7 +116,6 @@ export default function FAQ() {
             />
           ))}
         </motion.div>
-
       </div>
     </section>
   );

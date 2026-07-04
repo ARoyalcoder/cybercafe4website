@@ -2,6 +2,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useLocation } from "react-router-dom";
 import {
   ChevronDown,
   LinkIcon,
@@ -19,6 +20,8 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
     useState<any>(null);
   const [showProfile, setShowProfile] =
     useState(false);
+  const location = useLocation();
+
   useEffect(() => {
     getProfile()
       .then((res) =>
@@ -26,6 +29,19 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
       )
       .catch(console.error);
   }, []);
+
+  const getPageTitle = () => {
+    const path = location.pathname;
+    if (path.startsWith("/folders/")) return "Folder Details";
+    if (path === "/folders") return "Folders";
+    if (path === "/dashboard") return "Dashboard";
+    if (path === "/subscription") return "Subscription";
+    if (path === "/payments") return "Payments";
+    if (path === "/settings") return "Settings";
+    if (path === "/qr") return "QR Share Node";
+    if (path === "/merge-pdf") return "Merge PDF";
+    return "Dashboard";
+  };
 
   return (
     <header
@@ -46,18 +62,18 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
         {!isSidebarOpen && (
           <button
             onClick={onMenuClick}
-            className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+            className="p-2 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-all"
           >
             <Menu size={24} />
           </button>
         )}
 
         <div>
-          <h2 className="text-xl md:text-2xl font-bold text-white">
-            Dashboard
+          <h2 className="text-xl md:text-2xl font-bold text-neutral-900">
+            {getPageTitle()}
           </h2>
 
-          <p className="text-xs md:text-sm text-slate-400">
+          <p className="text-xs md:text-sm text-neutral-500">
             Welcome back,{" "}
             {user?.name || "User"}
           </p>
@@ -85,11 +101,11 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
             gap-3
             rounded-2xl
             border
-            border-white/10
-            bg-white/5
+            border-zinc-200
+            bg-white
             px-3
             py-2
-            backdrop-blur-xl
+            shadow-sm
             cursor-pointer
           "
           >
@@ -98,10 +114,7 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
               h-11
               w-11
               rounded-full
-              bg-linear-to-br
-              from-violet-600
-              via-blue-600
-              to-cyan-500
+              bg-amber-700
               flex
               items-center
               justify-center
@@ -115,18 +128,18 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
             </div>
 
             <div className="hidden md:block text-left">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-neutral-800">
                 {user?.name}
               </p>
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-500">
                 Administrator
               </p>
             </div>
 
             <ChevronDown
               size={16}
-              className="text-slate-500"
+              className="text-neutral-400"
             />
           </button>
 
@@ -141,10 +154,9 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
               overflow-hidden
               rounded-3xl
               border
-              border-white/5
-              bg-panel-dark/95
-              backdrop-blur-2xl
-              shadow-2xl
+              border-zinc-200
+              bg-white
+              shadow-xl
               z-50
             "
             >
@@ -152,10 +164,7 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
 
               <div
                 className="
-                bg-linear-to-r
-                from-violet-600
-                via-blue-600
-                to-cyan-500
+                bg-neutral-900
                 p-6
                 text-white
               "
@@ -166,12 +175,15 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
                     h-16
                     w-16
                     rounded-full
-                    bg-white/20
+                    bg-white/10
                     flex
                     items-center
                     justify-center
                     text-2xl
                     font-bold
+                    text-amber-500
+                    border
+                    border-neutral-800
                   "
                   >
                     {user?.name
@@ -184,7 +196,7 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
                       {user?.name}
                     </h3>
 
-                    <p className="text-sm text-white/80 truncate">
+                    <p className="text-sm text-neutral-400 truncate">
                       {user?.email}
                     </p>
                   </div>
@@ -199,16 +211,16 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
                     className="
                     rounded-2xl
                     border
-                    border-white/5
-                    bg-white/2
+                    border-zinc-100
+                    bg-zinc-50
                     p-4
                   "
                   >
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-neutral-500">
                       Account
                     </p>
 
-                    <p className="mt-1 font-semibold text-white">
+                    <p className="mt-1 font-semibold text-neutral-800">
                       Premium
                     </p>
                   </div>
@@ -217,19 +229,19 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
                     className="
                     rounded-2xl
                     border
-                    border-white/5
-                    bg-white/2
+                    border-zinc-100
+                    bg-zinc-50
                     p-4
                   "
                   >
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-neutral-500">
                       Uploads
                     </p>
 
                     <p
                       className={`mt-1 font-semibold ${user?.uploadEnabled
-                          ? "text-green-400"
-                          : "text-red-400"
+                          ? "text-emerald-600"
+                          : "text-red-600"
                         }`}
                     >
                       {user?.uploadEnabled
@@ -243,38 +255,38 @@ export default function Navbar({ onMenuClick, isSidebarOpen }: NavbarProps) {
                   className="
                   rounded-2xl
                   border
-                  border-white/5
-                  bg-white/2
+                  border-zinc-100
+                  bg-zinc-50
                   p-4
                 "
                 >
-                  <div className="flex items-center gap-2 mb-2 text-slate-400">
+                  <div className="flex items-center gap-2 mb-2 text-neutral-500">
                     <LinkIcon size={14} />
                     Public Upload Link
                   </div>
 
-                  <p className="break-all text-xs text-white">
+                  <p className="break-all text-xs text-neutral-700">
                     {user?.publicLink}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-500">
+                    <span className="text-neutral-500">
                       User ID
                     </span>
 
-                    <span className="text-white">
+                    <span className="text-neutral-800">
                       {user?._id?.slice(-8)}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-500">
+                    <span className="text-neutral-500">
                       Email
                     </span>
 
-                    <span className="text-white truncate max-w-[150px]" title={user?.email}>
+                    <span className="text-neutral-800 truncate max-w-[150px]" title={user?.email}>
                       {user?.email}
                     </span>
                   </div>

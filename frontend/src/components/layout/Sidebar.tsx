@@ -97,8 +97,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       h-screen
       w-72
       border-r
-      border-white/5
-      bg-panel-dark/95
+      border-neutral-900
+      bg-neutral-950/98
       backdrop-blur-xl
       flex
       flex-col
@@ -109,24 +109,21 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     >
       {/* Logo */}
 
-      <div className="h-20 px-6 border-b border-white/5 flex items-center justify-between">
+      <div className="h-20 px-6 border-b border-neutral-900 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div
             className="
             h-12
             w-12
             rounded-2xl
-            bg-linear-to-br
-            from-violet-600
-            via-blue-600
-            to-cyan-500
+            bg-amber-700
             flex
             items-center
             justify-center
             text-white
             font-bold
             text-lg
-            shadow-lg
+            shadow-md
           "
           >
             D
@@ -137,7 +134,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               DocFlow
             </h1>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-neutral-500">
               Document Platform
             </p>
           </div>
@@ -146,7 +143,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Toggle button for both Desktop and Mobile */}
         <button
           onClick={onClose}
-          className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition-all"
+          className="p-2 text-neutral-400 hover:text-white rounded-xl hover:bg-neutral-900 transition-all"
         >
           <X size={20} className="lg:hidden" />
           <ChevronLeft size={20} className="hidden lg:block" />
@@ -163,7 +160,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           text-xs
           uppercase
           tracking-widest
-          text-slate-500
+          text-neutral-600
           font-semibold
         "
         >
@@ -205,14 +202,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
                     ${isActive
                         ? `
-                          bg-violet-500/10
+                          bg-amber-700/15
                           border
-                          border-violet-500/20
+                          border-amber-700/30
                           text-white
                         `
                         : `
-                          text-slate-400
-                          hover:bg-white/5
+                          text-neutral-400
+                          hover:bg-neutral-900
                           hover:text-white
                         `
                       }
@@ -232,7 +229,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                             bottom-2
                             w-1
                             rounded-r-full
-                            bg-violet-500
+                            bg-amber-600
                           "
                           />
                         )}
@@ -256,7 +253,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                           className={`
                           transition-all
                           ${isActive
-                              ? "text-violet-400"
+                              ? "text-amber-500"
                               : "group-hover:translate-x-1"
                             }
                         `}
@@ -277,19 +274,19 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
       {/* User */}
 
-      <div className="border-t border-white/5 p-4">
+      <div className="border-t border-neutral-900 p-4">
         <div
           className="
           rounded-2xl
-          bg-white/2
+          bg-neutral-900/60
           border
-          border-white/5
+          border-neutral-900
           p-3
         "
         >
           <div className="flex items-center gap-3">
             <img
-              src="https://ui-avatars.com/api/?background=7c3aed&color=fff&name=Admin"
+              src="https://ui-avatars.com/api/?background=b45309&color=fff&name=Admin"
               alt="User"
               className="h-12 w-12 rounded-full"
             />
@@ -299,7 +296,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 Admin User
               </h4>
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-500">
                 Premium Account
               </p>
             </div>
@@ -331,7 +328,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           </button>
         </div>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
+        <p className="mt-4 text-center text-xs text-neutral-600">
           Version 1.0.0
         </p>
       </div>

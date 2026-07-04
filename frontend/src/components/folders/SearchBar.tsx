@@ -22,7 +22,7 @@ export default function SearchBar({
           left-4
           top-1/2
           -translate-y-1/2
-          text-slate-500
+          text-zinc-400
           pointer-events-none
         "
       />
@@ -44,42 +44,23 @@ export default function SearchBar({
 
           rounded-2xl
 
-          bg-white/5
+          bg-white
           border
-          border-white/10
+          border-zinc-200
 
-          backdrop-blur-xl
-
-          text-white
-          placeholder:text-slate-500
+          text-neutral-850
+          placeholder:text-zinc-400
+          shadow-sm
 
           transition-all
           duration-300
 
-          hover:border-violet-500/20
+          hover:border-zinc-350
 
           focus:outline-none
-          focus:border-violet-500/40
+          focus:border-amber-700
           focus:ring-4
-          focus:ring-violet-500/10
-        "
-      />
-
-      {/* Glow Effect */}
-
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          rounded-2xl
-          opacity-0
-          transition-opacity
-          duration-300
-          bg-linear-to-r
-          from-violet-500/5
-          via-blue-500/5
-          to-cyan-500/5
+          focus:ring-amber-700/5
         "
       />
     </div>

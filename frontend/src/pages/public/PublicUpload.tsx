@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { toast } from "sonner";
 import api from "../../api/axios";
 
-// import UploadHero from "./UploadHero";
+import UploadHero from "./UploadHero";
 import UploadForm from "./UploadForm";
 import UploadSuccess from "./UploadSuccess";
 
@@ -109,21 +109,32 @@ export default function PublicUpload() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center p-4 md:p-8 relative overflow-hidden">
+      
       <div
         className="
-          max-w-6xl
+          relative
+          z-10
+          w-full
+          max-w-5xl
           overflow-hidden
           rounded-3xl
           border
-          border-white/10
-          bg-[#0F172A]
-          shadow-2xl
+          border-zinc-200
+          bg-white
+          shadow-xl
+          grid
+          grid-cols-1
+          lg:grid-cols-12
         "
       >
-        {/* <UploadHero /> */}
+        {/* Left Info Panel (spans 5 cols on lg) */}
+        <div className="lg:col-span-5 border-b border-zinc-200 lg:border-b-0 lg:border-r">
+          <UploadHero />
+        </div>
 
-        <div className="p-8 lg:p-10 flex items-center">
+        {/* Right Form Panel (spans 7 cols on lg) */}
+        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 flex items-center">
           <UploadForm
             customerName={
               customerName

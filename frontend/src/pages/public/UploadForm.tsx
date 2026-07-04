@@ -1,5 +1,5 @@
 import { useRef } from "react";
-
+import { motion } from "framer-motion";
 import {
   UploadCloud,
   User,
@@ -69,29 +69,18 @@ export default function UploadForm({
   };
 
   return (
-    <div
-      className="
-        bg-white/5
-        border
-        border-white/10
-        backdrop-blur-xl
-        p-8
-        rounded-3xl
-      "
-    >
-      <h2 className="text-2xl font-bold text-white">
+    <div className="w-full">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-neutral-900 tracking-tight">
         Upload Documents
       </h2>
 
-      <p className="text-slate-400 mt-2">
-        Fill your details and upload
-        required documents.
+      <p className="text-zinc-550 mt-2 text-sm md:text-base">
+        Fill your details and upload required documents.
       </p>
 
       {/* Customer Name */}
-
       <div className="mt-8">
-        <label className="block text-sm font-medium text-slate-300 mb-2">
+        <label className="block text-sm font-semibold text-zinc-650 mb-2">
           Customer Name
         </label>
 
@@ -103,7 +92,7 @@ export default function UploadForm({
               left-4
               top-1/2
               -translate-y-1/2
-              text-slate-500
+              text-zinc-400
             "
           />
 
@@ -121,57 +110,60 @@ export default function UploadForm({
               h-12
               pl-11
               pr-4
-              rounded-2xl
-              bg-white/5
+              rounded-xl
               border
-              border-white/10
-              text-white
-              placeholder:text-slate-500
+              border-zinc-200
+              bg-white
+              text-neutral-850
+              placeholder:text-zinc-400
               focus:outline-none
-              focus:border-violet-500/30
+              focus:border-amber-700
+              transition-all
             "
           />
         </div>
       </div>
 
       {/* Upload Area */}
-
-      <div
-        onDragOver={(e) =>
-          e.preventDefault()
-        }
+      <motion.div
+        whileHover={{ 
+          scale: 1.015, 
+          borderColor: "rgba(217, 119, 6, 0.3)", 
+          backgroundColor: "#ffffff",
+          boxShadow: "0 8px 30px rgba(0, 0, 0, 0.03)"
+        }}
+        whileTap={{ scale: 0.99 }}
+        onDragOver={(e) => e.preventDefault()}
         onDrop={handleDrop}
-        onClick={() =>
-          fileInputRef.current?.click()
-        }
+        onClick={() => fileInputRef.current?.click()}
         className="
           mt-6
           cursor-pointer
           rounded-3xl
           border-2
           border-dashed
-          border-white/10
-          bg-white/5
-          p-10
+          border-zinc-200
+          bg-zinc-50/50
+          p-8 md:p-10
           text-center
-          transition
-          hover:border-violet-500/30
-          hover:bg-white/10
+          transition-all
+          duration-300
         "
       >
         <UploadCloud
-          size={50}
+          size={48}
           className="
             mx-auto
-            text-violet-400
+            text-amber-700
+            animate-pulse-slow
           "
         />
 
-        <h3 className="mt-4 text-lg font-semibold text-white">
+        <h3 className="mt-4 text-base md:text-lg font-bold text-neutral-850">
           Drag & Drop Files
         </h3>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-xs md:text-sm text-zinc-500">
           or click to browse files
         </p>
 
@@ -186,17 +178,15 @@ export default function UploadForm({
             )
           }
         />
-      </div>
+      </motion.div>
 
       {/* Selected Files */}
-
       <FileList
         files={files}
         onRemove={removeFile}
       />
 
       {/* Upload Progress */}
-
       {uploading && (
         <UploadProgress
           progress={progress}
@@ -204,8 +194,9 @@ export default function UploadForm({
       )}
 
       {/* Upload Button */}
-
-      <button
+      <motion.button
+        whileHover={{ scale: uploading || !customerName || files.length === 0 ? 1 : 1.015 }}
+        whileTap={{ scale: uploading || !customerName || files.length === 0 ? 1 : 0.985 }}
         onClick={onUpload}
         disabled={
           uploading ||
@@ -216,22 +207,23 @@ export default function UploadForm({
           mt-8
           w-full
           rounded-2xl
-          bg-linear-to-r
-          from-violet-600
-          to-blue-600
+          bg-neutral-950
+          hover:bg-neutral-900
           py-4
-          font-semibold
+          font-bold
           text-white
-          transition
-          hover:opacity-90
+          shadow-md
+          transition-all
+          duration-200
           disabled:cursor-not-allowed
           disabled:opacity-50
+          disabled:shadow-none
         "
       >
         {uploading
           ? "Uploading..."
           : "Upload Documents"}
-      </button>
+      </motion.button>
     </div>
   );
 }

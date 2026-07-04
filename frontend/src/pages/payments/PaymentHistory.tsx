@@ -75,11 +75,11 @@ export default function PaymentHistory() {
         {/* Header */}
 
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white">
+          <h1 className="text-4xl font-bold text-neutral-900">
             Billing & Payments
           </h1>
 
-          <p className="text-slate-400 mt-2">
+          <p className="text-zinc-500 mt-2">
             Manage subscriptions and
             track payment history.
           </p>
@@ -100,11 +100,11 @@ export default function PaymentHistory() {
         {/* Section Header */}
 
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-neutral-900">
             Payment History
           </h2>
 
-          <p className="text-slate-400 mt-1">
+          <p className="text-zinc-500 mt-1">
             All your successful
             transactions.
           </p>

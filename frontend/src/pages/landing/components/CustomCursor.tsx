@@ -123,9 +123,10 @@ export function CustomCursor() {
 interface MagneticProps {
   children: ReactNode;
   strength?: number;
+  className?: string;
 }
 
-export function Magnetic({ children, strength = 0.25 }: MagneticProps) {
+export function Magnetic({ children, strength = 0.25, className = "inline-block" }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -151,7 +152,7 @@ export function Magnetic({ children, strength = 0.25 }: MagneticProps) {
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 180, damping: 15, mass: 0.8 }}
-      className="inline-block"
+      className={className}
     >
       {children}
     </motion.div>

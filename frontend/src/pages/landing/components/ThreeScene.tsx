@@ -8,13 +8,15 @@ export default function ThreeScene() {
   useEffect(() => {
     if (!containerRef.current) return;
 
+    let isDestroyed = false;
+
     // --- 1. SETUP SCENE, CAMERA, & RENDERER ---
     const width = containerRef.current.clientWidth;
     const height = containerRef.current.clientHeight;
 
     const scene = new THREE.Scene();
-    // Add dark fog for premium depth
-    scene.fog = new THREE.FogExp2(0x080b14, 0.08);
+    // Add light fog to blend with light theme
+    scene.fog = new THREE.FogExp2(0xf8f9fa, 0.08);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 1, 10);
@@ -23,15 +25,15 @@ export default function ThreeScene() {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     containerRef.current.appendChild(renderer.domElement);
 
     // --- 2. LIGHTING SYSTEM ---
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
     scene.add(ambientLight);
 
-    // Soft key light (violet/purple)
-    const violetLight = new THREE.DirectionalLight(0x8b5cf6, 4.0);
+    // Soft key light (warm amber)
+    const violetLight = new THREE.DirectionalLight(0xf59e0b, 4.0);
     violetLight.position.set(5, 5, 5);
     violetLight.castShadow = true;
     violetLight.shadow.mapSize.width = 1024;
@@ -39,13 +41,13 @@ export default function ThreeScene() {
     violetLight.shadow.bias = -0.001;
     scene.add(violetLight);
 
-    // Cyan rim light from opposite side
-    const cyanLight = new THREE.DirectionalLight(0x06b6d4, 3.5);
+    // Amber rim light from opposite side
+    const cyanLight = new THREE.DirectionalLight(0xd97706, 3.5);
     cyanLight.position.set(-5, 3, -2);
     scene.add(cyanLight);
 
     // Dynamic point light for glowing effect (storytelling)
-    const glowPointLight = new THREE.PointLight(0xa855f7, 0, 15);
+    const glowPointLight = new THREE.PointLight(0xf59e0b, 0, 15);
     glowPointLight.position.set(0, 0, 0);
     scene.add(glowPointLight);
 
@@ -58,7 +60,7 @@ export default function ThreeScene() {
     // Folder Back Flap
     const backFlapGeo = new THREE.BoxGeometry(2.4, 1.8, 0.08);
     const folderMat = new THREE.MeshPhysicalMaterial({
-      color: 0x6d28d9, // Deep Purple
+      color: 0xd97706, // Warm Amber
       roughness: 0.15,
       metalness: 0.8,
       clearcoat: 1.0,
@@ -99,8 +101,8 @@ export default function ThreeScene() {
     scene.add(cloudGroup);
 
     const cloudMat = new THREE.MeshPhysicalMaterial({
-      color: 0x06b6d4, // Cyan
-      emissive: 0x0891b2,
+      color: 0xf59e0b, // Amber
+      emissive: 0xd97706,
       emissiveIntensity: 0.2,
       roughness: 0.1,
       metalness: 0.1,
@@ -138,8 +140,8 @@ export default function ThreeScene() {
     if (ctx) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, 128, 128);
-      // Red header block
-      ctx.fillStyle = "#ef4444";
+      // Amber header block
+      ctx.fillStyle = "#d97706";
       ctx.fillRect(16, 16, 32, 24);
       // Text lines
       ctx.fillStyle = "#94a3b8";
@@ -165,25 +167,25 @@ export default function ThreeScene() {
     if (qrCtx) {
       qrCtx.fillStyle = "#000000";
       qrCtx.fillRect(0, 0, 128, 128);
-      // Draw simulated blue glow QR code grid
-      qrCtx.fillStyle = "#22d3ee";
+      // Draw simulated amber glow QR code grid
+      qrCtx.fillStyle = "#d97706";
       // outer corners
       qrCtx.fillRect(10, 10, 30, 30);
       qrCtx.fillStyle = "#000000";
       qrCtx.fillRect(16, 16, 18, 18);
-      qrCtx.fillStyle = "#22d3ee";
+      qrCtx.fillStyle = "#d97706";
       qrCtx.fillRect(22, 22, 6, 6);
-
+ 
       qrCtx.fillRect(88, 10, 30, 30);
       qrCtx.fillStyle = "#000000";
       qrCtx.fillRect(94, 16, 18, 18);
-      qrCtx.fillStyle = "#22d3ee";
+      qrCtx.fillStyle = "#d97706";
       qrCtx.fillRect(100, 22, 6, 6);
-
+ 
       qrCtx.fillRect(10, 88, 30, 30);
       qrCtx.fillStyle = "#000000";
       qrCtx.fillRect(16, 94, 18, 18);
-      qrCtx.fillStyle = "#22d3ee";
+      qrCtx.fillStyle = "#d97706";
       qrCtx.fillRect(22, 100, 6, 6);
 
       // Random bits
@@ -201,7 +203,7 @@ export default function ThreeScene() {
     const qrTex = new THREE.CanvasTexture(qrCanvas);
     const qrMat = new THREE.MeshPhysicalMaterial({
       map: qrTex,
-      emissive: 0x22d3ee,
+      emissive: 0xd97706,
       emissiveIntensity: 0.6,
       transparent: true,
       opacity: 0.0, // starts invisible
@@ -268,10 +270,11 @@ export default function ThreeScene() {
     let time = 0;
     
     // Animation speeds & phase parameters
-    // Duration: 10 seconds total loop
+    // Duration: 12 seconds total loop
     const loopDuration = 12; // seconds
 
     const animate = () => {
+      if (isDestroyed) return;
       requestAnimationFrame(animate);
       time += 0.016; // Approx 60fps increments
 
@@ -311,8 +314,9 @@ export default function ThreeScene() {
         travelFile.visible = true;
 
         // Cloud standard glow
-        glowPointLight.intensity = 0.5;
-        glowPointLight.position.set(0, 1.8, 0);
+        const pulse = Math.sin(progress * Math.PI) * 0.4;
+        glowPointLight.intensity = 2.5 + pulse * 2.0;
+        glowPointLight.color.setHex(0xd97706); // Amber pulse
 
         // QR Code hidden
         qrMat.opacity = 0;
@@ -334,7 +338,7 @@ export default function ThreeScene() {
         const pulse = Math.sin(progress * Math.PI) * 0.4;
         cloudGroup.scale.setScalar(1.0 + pulse);
         glowPointLight.intensity = 2.5 + pulse * 2.0;
-        glowPointLight.color.setHex(0x06b6d4); // Cyan pulse
+        glowPointLight.color.setHex(0xd97706); // Amber pulse
 
       } else if (cycleProgress >= 0.4 && cycleProgress < 0.6) {
         // Stage 3: Secure storage inside folder (40% to 60%)
@@ -344,7 +348,7 @@ export default function ThreeScene() {
         cloudGroup.scale.setScalar(1.0);
         glowPointLight.intensity = 1.0;
         glowPointLight.position.set(0, -1.0, 1.0);
-        glowPointLight.color.setHex(0x8b5cf6); // Purple light for folder
+        glowPointLight.color.setHex(0xd97706); // Amber light for folder
 
         // File reappears coming down from cloud into folder
         travelFile.visible = true;
@@ -380,7 +384,7 @@ export default function ThreeScene() {
 
         glowPointLight.intensity = 3.0 * Math.sin(progress * Math.PI);
         glowPointLight.position.copy(qrNode.position);
-        glowPointLight.color.setHex(0x22d3ee); // Cyan QR glow
+        glowPointLight.color.setHex(0xd97706); // Amber QR glow
 
       } else {
         // Stage 5: Done / Reset (80% to 100%)
@@ -425,6 +429,7 @@ export default function ThreeScene() {
 
     // --- CLEANUP ---
     return () => {
+      isDestroyed = true;
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
       if (containerRef.current && renderer.domElement) {
@@ -459,16 +464,16 @@ export default function ThreeScene() {
       <div ref={containerRef} className="absolute inset-0 w-full h-full z-10" />
 
       {/* Floating Story Status Badge */}
-      <div className="absolute top-4 left-4 z-20 px-3 py-1.5 rounded-full border border-cyan-500/20 bg-gray-950/80 backdrop-blur-md shadow-2xl flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-        <span className="text-[10px] text-cyan-300 font-bold uppercase tracking-wider select-none">
+      <div className="absolute bottom-4 right-4 z-20 px-3 py-1.5 rounded-full border border-amber-250 bg-amber-50/90 backdrop-blur-xs shadow-sm flex items-center gap-1.5">
+        <span className="w-2 h-2 rounded-full bg-amber-700 animate-ping" />
+        <span className="text-[10px] text-amber-805 font-bold uppercase tracking-wider select-none">
           {animationPhase}
         </span>
       </div>
       
       {/* Dynamic Floor Grid Shadow Ring */}
       <div 
-        className="absolute bottom-10 w-[70%] h-8 bg-violet-600/10 rounded-full blur-2xl z-0"
+        className="absolute bottom-10 w-[70%] h-8 bg-amber-600/10 rounded-full blur-2xl z-0"
         style={{ transform: "rotateX(75deg)" }}
       />
     </div>

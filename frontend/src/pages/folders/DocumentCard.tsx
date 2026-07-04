@@ -217,14 +217,13 @@ function DocumentCard({
       overflow-hidden
       rounded-3xl
       border
-      backdrop-blur-xl
       transition-all
       duration-300
       cursor-pointer
       hover:-translate-y-1
       ${selected
-        ? "bg-violet-500/15 border-violet-500 shadow-[0_0_25px_rgba(139,92,246,0.25)]"
-        : "border-white/10 bg-white/5 hover:border-violet-500/30 hover:bg-white/10 hover:shadow-[0_0_40px_rgba(139,92,246,0.15)]"
+        ? "bg-white border-amber-600 shadow-[0_8px_30px_rgba(217,119,6,0.06)] ring-1 ring-amber-600/10"
+        : "border-zinc-200 bg-white hover:border-amber-700/20 hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
       }
     `}
     >
@@ -240,10 +239,9 @@ function DocumentCard({
           items-center
           justify-center
           overflow-hidden
-          bg-linear-to-br
-          from-violet-500/10
-          via-blue-500/10
-          to-cyan-500/10
+          bg-zinc-50
+          border-b
+          border-zinc-100
         "
       >
         {isImage ? (
@@ -254,8 +252,8 @@ function DocumentCard({
             className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
           />
         ) : isPdf && pdfLoading ? (
-          <div className="absolute inset-0 bg-white/5 animate-pulse flex items-center justify-center">
-            <div className="h-8 w-8 rounded-full border-4 border-violet-500/25 border-t-violet-500 animate-spin" />
+          <div className="absolute inset-0 bg-zinc-50/50 animate-pulse flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full border-4 border-amber-700/25 border-t-amber-700 animate-spin" />
           </div>
         ) : isPdf && pdfThumbnail ? (
           <img
@@ -267,7 +265,7 @@ function DocumentCard({
           <FileIcon
             size={70}
             className="
-              text-violet-400
+              text-amber-700/60
               transition-all
               duration-300
               group-hover:scale-110
@@ -284,15 +282,15 @@ function DocumentCard({
             right-3
             rounded-full
             border
-            border-white/10
-            bg-black/30
-            backdrop-blur-xl
+            border-zinc-200
+            bg-white/95
             px-3
             py-1
             text-xs
-            font-medium
-            text-slate-300
+            font-semibold
+            text-zinc-650
             z-10
+            shadow-xs
           "
         >
           {file.fileType?.startsWith("image")
@@ -311,15 +309,15 @@ function DocumentCard({
           className="
       truncate
       text-base
-      font-semibold
-      text-white
+      font-bold
+      text-neutral-850
     "
         >
           {file.fileName}
         </h3>
 
         <div className="mt-4 space-y-3">
-          <div className="flex items-center gap-2 text-sm text-slate-400">
+          <div className="flex items-center gap-2 text-sm text-zinc-500">
             <Calendar size={14} />
             <span>{formattedDate}</span>
           </div>
@@ -331,13 +329,13 @@ function DocumentCard({
               className="
           rounded-full
           border
-          border-emerald-500/20
-          bg-emerald-500/10
+          border-emerald-100
+          bg-emerald-50
           px-2.5
           py-1
           text-xs
-          font-medium
-          text-emerald-400
+          font-semibold
+          text-emerald-700
         "
             >
               Active
@@ -357,14 +355,15 @@ function DocumentCard({
         justify-center
         gap-2
         rounded-xl
-        bg-violet-600
+        bg-neutral-950
         px-4
         py-3
         text-sm
-        font-medium
+        font-semibold
         text-white
         transition-all
-        hover:bg-violet-700
+        hover:bg-neutral-900
+        shadow-xs
       "
           >
             <Eye size={16} />
@@ -386,15 +385,16 @@ function DocumentCard({
         gap-2
         rounded-xl
         border
-        border-white/10
-        bg-white/5
+        border-zinc-200
+        bg-white
         px-4
         py-3
         text-sm
-        font-medium
-        text-slate-300
+        font-semibold
+        text-neutral-800
         transition-all
-        hover:bg-white/10
+        hover:bg-zinc-50
+        shadow-xs
       "
           >
             Download

@@ -39,10 +39,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/5 bg-[#030712]/90 pt-20 pb-12 relative z-10 overflow-hidden">
+    <footer className="border-t border-zinc-200 bg-neutral-950 pt-20 pb-12 relative z-10 overflow-hidden">
       
       {/* Decorative background gradients */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[150px] bg-violet-600/10 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[150px] bg-amber-700/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -51,13 +51,13 @@ export default function Footer() {
           
           {/* Logo and About Col (Span 4) */}
           <div className="md:col-span-4 flex flex-col items-start space-y-5 text-left">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+            <div className="flex items-center gap-3 animate-pulse">
+              <div className="h-10 w-10 rounded-xl bg-white flex items-center justify-center text-neutral-950 font-black text-lg shadow-lg">
                 D
               </div>
-              <span className="font-bold text-xl text-white tracking-tight">DocFlow</span>
+              <span className="font-extrabold text-xl text-white tracking-tight">DocFlow</span>
             </div>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-zinc-400 max-w-sm leading-relaxed font-medium">
               DocFlow provides streamlined, encrypted folders and previews for businesses to sync, organize, and share client documents safely.
             </p>
             {/* Social Links */}
@@ -73,7 +73,7 @@ export default function Footer() {
                   <Magnetic key={sIdx} strength={0.2}>
                     <a
                       href={social.href}
-                      className="w-9 h-9 rounded-xl border border-white/5 bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:border-cyan-500/30 hover:bg-white/10 transition-all"
+                      className="w-9 h-9 rounded-xl border border-neutral-900 bg-white/5 flex items-center justify-center text-zinc-450 hover:text-white hover:bg-white/10 transition-all"
                     >
                       <Icon size={16} />
                     </a>
@@ -84,14 +84,14 @@ export default function Footer() {
           </div>
 
           {/* Navigation Links Columns (Span 4 total) */}
-          <div className="md:col-span-4 grid grid-cols-3 gap-6 text-left">
+          <div className="md:col-span-4 grid grid-cols-3 gap-6 text-left font-semibold">
             {/* Product links */}
             <div>
-              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-5">Product</h4>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-5">Product</h4>
               <ul className="space-y-3">
                 {links.product.map((l, idx) => (
                   <li key={idx}>
-                    <a href={l.href} className="text-xs text-slate-400 hover:text-white transition-colors">{l.name}</a>
+                    <a href={l.href} className="text-xs text-zinc-400 hover:text-white transition-colors">{l.name}</a>
                   </li>
                 ))}
               </ul>
@@ -99,11 +99,11 @@ export default function Footer() {
 
             {/* Company links */}
             <div>
-              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-5">Company</h4>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-5">Company</h4>
               <ul className="space-y-3">
                 {links.company.map((l, idx) => (
                   <li key={idx}>
-                    <a href={l.href} className="text-xs text-slate-400 hover:text-white transition-colors">{l.name}</a>
+                    <a href={l.href} className="text-xs text-zinc-400 hover:text-white transition-colors">{l.name}</a>
                   </li>
                 ))}
               </ul>
@@ -111,11 +111,11 @@ export default function Footer() {
 
             {/* Support links */}
             <div>
-              <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-5">Support</h4>
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-5">Support</h4>
               <ul className="space-y-3">
                 {links.support.map((l, idx) => (
                   <li key={idx}>
-                    <a href={l.href} className="text-xs text-slate-400 hover:text-white transition-colors">{l.name}</a>
+                    <a href={l.href} className="text-xs text-zinc-400 hover:text-white transition-colors">{l.name}</a>
                   </li>
                 ))}
               </ul>
@@ -123,24 +123,24 @@ export default function Footer() {
           </div>
 
           {/* Newsletter Col (Span 4) */}
-          <div className="md:col-span-4 flex flex-col items-start text-left space-y-4">
-            <h4 className="text-xs font-semibold text-white uppercase tracking-wider">Stay Updated</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
+          <div className="md:col-span-4 flex flex-col items-start text-left space-y-4 font-semibold">
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Stay Updated</h4>
+            <p className="text-xs text-zinc-400 leading-relaxed font-medium">
               Subscribe to our monthly newsletter for security updates, product logs, and feature releases.
             </p>
             <form onSubmit={handleSubscribe} className="w-full relative flex items-center">
-              <Mail className="absolute left-4 text-slate-500" size={16} />
+              <Mail className="absolute left-4 text-zinc-550" size={16} />
               <input
                 type="email"
                 required
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-11 pr-12 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.05] transition-all"
+                className="w-full pl-11 pr-12 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-zinc-550 text-xs focus:outline-none focus:border-amber-700 transition-all font-medium"
               />
               <button
                 type="submit"
-                className="absolute right-1.5 p-2 rounded-lg bg-gradient-to-r from-violet-600 to-cyan-500 text-white hover:opacity-90 shadow-md transition-all cursor-pointer"
+                className="absolute right-1.5 p-2 rounded-lg bg-white text-neutral-950 hover:bg-zinc-100 transition-all cursor-pointer"
               >
                 <ArrowRight size={14} />
               </button>
@@ -158,15 +158,15 @@ export default function Footer() {
 
         </div>
 
-        <hr className="border-white/5" />
+        <hr className="border-neutral-900" />
 
         {/* Footer Meta Details */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500 pt-8">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-zinc-500 pt-8 font-semibold">
           <p>© {new Date().getFullYear()} DocFlow Technologies Inc. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Security Audit</a>
+            <a href="#" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-zinc-300 transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-zinc-300 transition-colors">Security Audit</a>
           </div>
         </div>
 

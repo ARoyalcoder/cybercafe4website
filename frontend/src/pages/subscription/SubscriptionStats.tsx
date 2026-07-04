@@ -18,7 +18,7 @@ export default function SubscriptionStats({
       value: usage.plan,
       icon: Crown,
       color:
-        "text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
+        "text-amber-800 bg-amber-50 border-amber-100",
     },
     {
       label: "Uploads Used",
@@ -28,7 +28,7 @@ export default function SubscriptionStats({
           : `${usage.uploadsUsed} / ${usage.uploadLimit}`,
       icon: Upload,
       color:
-        "text-blue-400 bg-blue-500/10 border-blue-500/20",
+        "text-neutral-800 bg-neutral-100 border-zinc-250",
     },
     {
       label: "Storage Used",
@@ -39,7 +39,7 @@ export default function SubscriptionStats({
       ).toFixed(2)} MB`,
       icon: HardDrive,
       color:
-        "text-violet-400 bg-violet-500/10 border-violet-500/20",
+        "text-amber-850 bg-amber-50/50 border-amber-100",
     },
     {
       label: "Remaining Uploads",
@@ -50,7 +50,7 @@ export default function SubscriptionStats({
             usage.uploadsUsed,
       icon: Activity,
       color:
-        "text-green-400 bg-green-500/10 border-green-500/20",
+        "text-emerald-700 bg-emerald-50 border-emerald-100",
     },
   ];
 
@@ -69,34 +69,17 @@ export default function SubscriptionStats({
               overflow-hidden
               rounded-3xl
               border
-              border-white/10
-              bg-white/5
-              backdrop-blur-xl
+              border-zinc-200
+              bg-white
               p-6
               transition-all
               duration-300
-              hover:bg-white/10
-              hover:border-violet-500/20
+              hover:shadow-md
+              hover:border-amber-700/20
               hover:-translate-y-1
+              shadow-sm
             "
           >
-            {/* Glow */}
-
-            <div
-              className="
-                absolute
-                inset-0
-                opacity-0
-                group-hover:opacity-100
-                transition-opacity
-                duration-300
-                bg-linear-to-br
-                from-violet-500/5
-                via-blue-500/5
-                to-cyan-500/5
-              "
-            />
-
             <div className="relative z-10">
               <div
                 className={`
@@ -113,11 +96,11 @@ export default function SubscriptionStats({
                 <Icon size={26} />
               </div>
 
-              <p className="mt-5 text-sm text-slate-400">
+              <p className="mt-5 text-sm text-zinc-550 font-medium">
                 {item.label}
               </p>
 
-              <h3 className="mt-2 text-2xl font-bold text-white capitalize">
+              <h3 className="mt-2 text-2xl font-extrabold text-neutral-900 capitalize">
                 {item.value}
               </h3>
             </div>

@@ -99,7 +99,7 @@ export default function QrPage() {
 
   return (
     <DashboardLayout>
-      <div className="min-h-screen bg-[#030712] p-4 md:p-6 text-left">
+      <div className="min-h-screen bg-[#f8f9fa] p-4 md:p-6 text-left">
         <div className="max-w-7xl mx-auto">
           
           {/* Header Banner Redesign */}
@@ -107,20 +107,19 @@ export default function QrPage() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-3xl p-8 border border-white/10 bg-gradient-to-r from-violet-600/95 via-blue-600/95 to-cyan-500/95 text-white mb-8 shadow-xl shadow-violet-500/10"
+            className="relative overflow-hidden rounded-3xl p-8 border border-neutral-900 bg-neutral-950 text-white mb-8 shadow-lg"
           >
             {/* Cybergrid overlay inside banner */}
-            <div className="absolute inset-0 bg-[#030712]/15 mix-blend-multiply pointer-events-none" />
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-25 pointer-events-none" />
-            <div className="absolute -top-12 -left-12 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute inset-0 bg-black/15 mix-blend-multiply pointer-events-none" />
+            <div className="absolute -top-12 -left-12 w-64 h-64 bg-amber-700/5 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-amber-700/5 rounded-full blur-2xl pointer-events-none" />
             
             <div className="relative z-10">
               <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
                 Smart Upload Portal
               </h1>
 
-              <p className="mt-2.5 max-w-2xl text-slate-100/90 text-sm leading-relaxed">
+              <p className="mt-2.5 max-w-2xl text-zinc-400 text-sm leading-relaxed">
                 Share QR codes, collect documents, and manage customer uploads effortlessly. Protect customer file payloads with isolated secure directory nodes.
               </p>
             </div>

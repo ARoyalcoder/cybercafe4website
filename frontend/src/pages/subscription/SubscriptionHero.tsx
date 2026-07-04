@@ -11,20 +11,20 @@ export default function SubscriptionHero({
         relative
         overflow-hidden
         rounded-3xl
-        bg-linear-to-r
-        from-violet-600
-        via-blue-600
-        to-cyan-500
+        bg-neutral-950
+        border
+        border-neutral-900
         p-10
         text-white
+        shadow-lg
       "
     >
       <div className="relative z-10">
-        <h1 className="text-4xl font-bold">
+        <h1 className="text-4xl font-extrabold text-white">
           Subscription & Billing
         </h1>
 
-        <p className="mt-3 text-slate-100">
+        <p className="mt-3 text-zinc-400">
           Manage your subscription,
           monitor storage usage,
           and upgrade anytime.
@@ -35,14 +35,18 @@ export default function SubscriptionHero({
             mt-6
             inline-flex
             rounded-full
-            bg-white/20
+            bg-amber-700/20
+            border
+            border-amber-850/30
             px-4
             py-2
-            backdrop-blur
+            text-amber-400
+            font-medium
+            text-sm
           "
         >
           Current Plan:
-          <span className="ml-2 font-semibold capitalize">
+          <span className="ml-2 font-bold capitalize text-white">
             {currentPlan}
           </span>
         </div>
@@ -56,7 +60,7 @@ export default function SubscriptionHero({
           w-64
           h-64
           rounded-full
-          bg-white/10
+          bg-amber-700/5
           blur-3xl
         "
       />

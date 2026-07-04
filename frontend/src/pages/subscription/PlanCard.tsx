@@ -30,7 +30,6 @@ export default function PlanCard({
         overflow-hidden
         rounded-3xl
         border
-        backdrop-blur-xl
         p-8
         transition-all
         duration-300
@@ -39,14 +38,15 @@ export default function PlanCard({
         ${
           plan.featured
             ? `
-              bg-violet-500/10
-              border-violet-500/30
-              shadow-[0_0_40px_rgba(139,92,246,0.15)]
+              bg-amber-50/20
+              border-amber-600/30
+              shadow-md
             `
             : `
-              bg-white/5
-              border-white/10
-              hover:bg-white/10
+              bg-white
+              border-zinc-200
+              hover:border-zinc-300
+              shadow-sm
             `
         }
       `}
@@ -63,12 +63,13 @@ export default function PlanCard({
             items-center
             gap-1
             rounded-full
-            bg-violet-500
+            bg-amber-700
             px-3
             py-1
             text-xs
-            font-semibold
+            font-bold
             text-white
+            shadow-sm
           "
         >
           <Sparkles size={12} />
@@ -87,13 +88,13 @@ export default function PlanCard({
             gap-2
             rounded-full
             border
-            border-green-500/20
-            bg-green-500/10
+            border-emerald-100
+            bg-emerald-50
             px-3
             py-1
             text-sm
-            font-medium
-            text-green-400
+            font-semibold
+            text-emerald-700
           "
         >
           <Check size={14} />
@@ -112,29 +113,29 @@ export default function PlanCard({
           items-center
           justify-center
           rounded-2xl
-          bg-violet-500/10
+          bg-amber-50
         "
       >
         <Crown
           size={28}
-          className="text-violet-400"
+          className="text-amber-700"
         />
       </div>
 
       {/* Name */}
 
-      <h3 className="text-2xl font-bold text-white capitalize">
+      <h3 className="text-2xl font-extrabold text-neutral-900 capitalize">
         {plan.name}
       </h3>
 
       {/* Price */}
 
       <div className="my-8">
-        <span className="text-5xl font-bold text-white">
+        <span className="text-5xl font-extrabold text-neutral-900">
           ₹{plan.price}
         </span>
 
-        <span className="ml-2 text-slate-400">
+        <span className="ml-2 text-zinc-550 font-medium">
           /month
         </span>
       </div>
@@ -142,26 +143,26 @@ export default function PlanCard({
       {/* Features */}
 
       <ul className="space-y-4">
-        <li className="flex items-center gap-3 text-slate-300">
+        <li className="flex items-center gap-3 text-neutral-750 font-medium">
           <Check
             size={16}
-            className="text-green-400"
+            className="text-emerald-600"
           />
           {plan.storage} Storage
         </li>
 
-        <li className="flex items-center gap-3 text-slate-300">
+        <li className="flex items-center gap-3 text-neutral-750 font-medium">
           <Check
             size={16}
-            className="text-green-400"
+            className="text-emerald-600"
           />
           {plan.uploads}
         </li>
 
-        <li className="flex items-center gap-3 text-slate-300">
+        <li className="flex items-center gap-3 text-neutral-750 font-medium">
           <Check
             size={16}
-            className="text-green-400"
+            className="text-emerald-600"
           />
           {plan.time}
         </li>
@@ -183,23 +184,23 @@ export default function PlanCard({
           w-full
           rounded-2xl
           py-3.5
-          font-semibold
+          font-bold
           transition-all
 
           ${
             isCurrent || (isFree && !isCurrent)
               ? `
-                bg-white/10
-                text-slate-400
+                bg-zinc-100
+                border
+                border-zinc-200
+                text-zinc-400
                 cursor-not-allowed
               `
               : `
-                bg-linear-to-r
-                from-violet-600
-                to-blue-600
+                bg-neutral-950
                 text-white
-                hover:from-violet-500
-                hover:to-blue-500
+                hover:bg-neutral-900
+                shadow-md
               `
           }
         `}
@@ -208,28 +209,10 @@ export default function PlanCard({
           ? "Current Plan"
           : (isFree && !isCurrent)
           ? "One-Time Offer"
-          : loadingPlan ===
-            plan.name
+          : loadingPlan === plan.name
           ? "Processing..."
           : "Upgrade Now"}
       </button>
-
-      {/* Bottom Glow */}
-
-      <div
-        className="
-          absolute
-          -bottom-24
-          left-1/2
-          h-40
-          w-40
-          -translate-x-1/2
-          rounded-full
-          bg-violet-500/10
-          blur-3xl
-          pointer-events-none
-        "
-      />
     </div>
   );
 }

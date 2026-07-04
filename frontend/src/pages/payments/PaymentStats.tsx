@@ -22,28 +22,22 @@ export default function PaymentStats({
       title: "Total Spent",
       value: `₹${totalSpent}`,
       icon: IndianRupee,
-      color:
-        "from-green-500/20 to-emerald-500/20",
-      iconColor:
-        "text-green-400",
+      color: "bg-emerald-50",
+      iconColor: "text-emerald-700",
     },
     {
       title: "Transactions",
       value: totalTransactions,
       icon: Receipt,
-      color:
-        "from-blue-500/20 to-cyan-500/20",
-      iconColor:
-        "text-cyan-400",
+      color: "bg-neutral-100",
+      iconColor: "text-neutral-800",
     },
     {
       title: "Current Plan",
       value: currentPlan,
       icon: Crown,
-      color:
-        "from-yellow-500/20 to-orange-500/20",
-      iconColor:
-        "text-yellow-400",
+      color: "bg-amber-50",
+      iconColor: "text-amber-700",
     },
   ];
 
@@ -65,21 +59,21 @@ export default function PaymentStats({
               className="
                 rounded-3xl
                 border
-                border-white/10
-                bg-white/5
-                backdrop-blur-xl
+                border-zinc-200
+                bg-white
                 p-6
-                hover:bg-white/10
+                hover:shadow-md
                 transition-all
+                shadow-sm
               "
             >
               <div className="flex justify-between items-center">
                 <div>
-                  <p className="text-slate-400 text-sm">
+                  <p className="text-zinc-500 text-sm font-medium">
                     {item.title}
                   </p>
 
-                  <h2 className="text-3xl font-bold text-white mt-2 capitalize">
+                  <h2 className="text-3xl font-extrabold text-neutral-900 mt-2 capitalize">
                     {item.value}
                   </h2>
                 </div>
@@ -89,7 +83,6 @@ export default function PaymentStats({
                     w-14
                     h-14
                     rounded-2xl
-                    bg-linear-to-br
                     ${item.color}
                     flex
                     items-center

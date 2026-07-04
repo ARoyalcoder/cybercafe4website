@@ -28,7 +28,7 @@ export default function Login() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#030712]">
+    <div className="relative min-h-screen overflow-hidden bg-[#f8f9fa]">
       {/* Aurora Background */}
       <motion.div
         animate={{
@@ -39,7 +39,7 @@ export default function Login() {
           duration: 12,
           repeat: Infinity,
         }}
-        className="absolute top-0 left-0 w-96 h-96 bg-violet-600/15 rounded-full blur-[110px]"
+        className="absolute top-0 left-0 w-96 h-96 bg-amber-600/5 rounded-full blur-[110px]"
       />
 
       <motion.div
@@ -51,7 +51,7 @@ export default function Login() {
           duration: 15,
           repeat: Infinity,
         }}
-        className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/15 rounded-full blur-[110px]"
+        className="absolute bottom-0 right-0 w-96 h-96 bg-amber-750/5 rounded-full blur-[110px]"
       />
 
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
@@ -71,12 +71,11 @@ export default function Login() {
             w-full
             max-w-sm
             rounded-3xl
-            bg-white/5
+            bg-white
             border
-            border-white/10
-            backdrop-blur-xl
-            p-6
-            shadow-[0_0_60px_rgba(139,92,246,0.15)]
+            border-zinc-200
+            p-8
+            shadow-xl
           "
         >
           {/* Logo */}
@@ -86,17 +85,14 @@ export default function Login() {
                 w-14
                 h-14
                 rounded-2xl
-                bg-linear-to-br
-                from-violet-500
-                via-blue-500
-                to-cyan-500
+                bg-amber-700
                 flex
                 items-center
                 justify-center
                 text-white
                 text-2xl
                 font-bold
-                shadow-[0_0_30px_rgba(139,92,246,0.4)]
+                shadow-md
               "
             >
               D
@@ -104,17 +100,17 @@ export default function Login() {
           </div>
 
           {/* Header */}
-          <h1 className="text-center text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-center text-2xl font-bold text-neutral-900 tracking-tight">
             Welcome to DocFlow
           </h1>
 
-          <p className="text-center text-xs text-slate-400 mt-2">
+          <p className="text-center text-xs text-neutral-500 mt-2">
             Secure Document Collection Platform
           </p>
 
           {/* Badge */}
           <div className="flex justify-center mt-3.5">
-            <div className="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium">
+            <div className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-medium">
               🔒 Google OAuth Secured
             </div>
           </div>
@@ -126,22 +122,22 @@ export default function Login() {
                 icon: CloudUpload,
                 title: "Easy File Collection",
                 desc: "Receive documents instantly.",
-                color: "text-violet-400",
-                bg: "bg-violet-500/10",
+                color: "text-amber-700",
+                bg: "bg-amber-50",
               },
               {
                 icon: QrCode,
                 title: "QR Based Uploads",
                 desc: "Share links in seconds.",
-                color: "text-blue-400",
-                bg: "bg-blue-500/10",
+                color: "text-neutral-800",
+                bg: "bg-neutral-100",
               },
               {
                 icon: ShieldCheck,
                 title: "Secure Storage",
                 desc: "Protected cloud system.",
-                color: "text-cyan-400",
-                bg: "bg-cyan-500/10",
+                color: "text-amber-700",
+                bg: "bg-amber-50",
               },
             ].map((item, index) => (
               <motion.div
@@ -155,9 +151,9 @@ export default function Login() {
                   gap-3
                   p-3
                   rounded-xl
-                  bg-white/5
+                  bg-zinc-50
                   border
-                  border-white/5
+                  border-zinc-100
                 "
               >
                 <div
@@ -170,11 +166,11 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <p className="text-white text-xs font-semibold">
+                  <p className="text-neutral-800 text-xs font-semibold">
                     {item.title}
                   </p>
 
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-[10px] text-neutral-500 mt-0.5">
                     {item.desc}
                   </p>
                 </div>
@@ -197,22 +193,23 @@ export default function Login() {
               w-full
               h-12
               rounded-xl
-              bg-white
-              text-black
+              bg-neutral-950
+              text-white
               text-sm
               font-bold
               flex
               items-center
               justify-center
               gap-2.5
-              hover:shadow-xl
+              hover:bg-neutral-900
+              shadow-md
               transition-all
             "
           >
             <img
               src="https://www.google.com/favicon.ico"
               alt="Google"
-              className="w-4 h-4"
+              className="w-4 h-4 bg-white rounded-full p-0.5"
             />
             Continue with Google
             <ArrowRight size={16} />
@@ -220,11 +217,11 @@ export default function Login() {
 
           {/* Footer */}
           <div className="mt-6 text-center">
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[10px] text-neutral-400">
               By continuing you agree to our Terms & Privacy Policy
             </p>
 
-            <p className="text-[10px] text-slate-600 mt-2 font-medium">
+            <p className="text-[10px] text-neutral-500 mt-2 font-medium">
               Powered by Google OAuth
             </p>
           </div>

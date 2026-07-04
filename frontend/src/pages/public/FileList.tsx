@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   Image,
@@ -20,7 +21,7 @@ export default function FileList({
 
   return (
     <div className="mt-6">
-      <h3 className="mb-4 text-sm font-semibold text-slate-300">
+      <h3 className="mb-4 text-sm font-semibold text-zinc-655">
         Selected Files
       </h3>
 
@@ -31,95 +32,105 @@ export default function FileList({
           space-y-2
           pr-2
           scrollbar-thin
-          scrollbar-thumb-slate-600
+          scrollbar-thumb-zinc-300
           scrollbar-track-transparent
         "
       >
-        {files.map((file, index) => {
-          const isImage = file.type.startsWith("image");
+        <AnimatePresence initial={false}>
+          {files.map((file, index) => {
+            const isImage = file.type.startsWith("image");
 
-          return (
-            <div
-              key={`${file.name}-${index}`}
-              className="
-                flex
-                items-center
-                justify-between
-                rounded-xl
-                sm:rounded-2xl
-                border
-                border-white/10
-                bg-white/5
-                p-2.5
-                sm:p-4
-              "
-            >
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div
-                  className="
-                    flex
-                    h-8
-                    w-8
-                    sm:h-10
-                    sm:w-10
-                    items-center
-                    justify-center
-                    rounded-lg
-                    sm:rounded-xl
-                    bg-white/5
-                    shrink-0
-                  "
-                >
-                  {isImage ? (
-                    <Image
-                      className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-cyan-400"
-                    />
-                  ) : (
-                    <FileText
-                      className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-violet-400"
-                    />
-                  )}
-                </div>
-
-                <div className="min-w-0">
-                  <p
-                    className="
-                      truncate
-                      text-xs
-                      sm:text-sm
-                      font-medium
-                      text-white
-                    "
-                  >
-                    {file.name}
-                  </p>
-
-                  <p className="text-[10px] sm:text-xs text-slate-500">
-                    {(file.size / 1024 / 1024).toFixed(2)} MB
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onRemove(index)}
+            return (
+              <motion.div
+                key={`${file.name}-${index}`}
+                initial={{ opacity: 0, height: 0, y: -10 }}
+                animate={{ opacity: 1, height: "auto", y: 0 }}
+                exit={{ opacity: 0, height: 0, y: 10 }}
+                transition={{ duration: 0.2 }}
                 className="
-                  rounded-lg
-                  sm:rounded-xl
-                  p-1.5
-                  sm:p-2
-                  text-slate-400
-                  transition
-                  hover:bg-red-500/10
-                  hover:text-red-400
-                  shrink-0
+                  flex
+                  items-center
+                  justify-between
+                  rounded-xl
+                  sm:rounded-2xl
+                  border
+                  border-zinc-200
+                  bg-zinc-50/50
+                  p-2.5
+                  sm:p-4
+                  overflow-hidden
                 "
               >
-                <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </button>
-            </div>
-          );
-        })}
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div
+                    className="
+                      flex
+                      h-8
+                      w-8
+                      sm:h-10
+                      sm:w-10
+                      items-center
+                      justify-center
+                      rounded-lg
+                      sm:rounded-xl
+                      bg-white
+                      border
+                      border-zinc-150
+                      shrink-0
+                    "
+                  >
+                    {isImage ? (
+                      <Image
+                        className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-amber-700"
+                      />
+                    ) : (
+                      <FileText
+                        className="h-4.5 w-4.5 sm:h-[18px] sm:w-[18px] text-amber-700"
+                      />
+                    )}
+                  </div>
+
+                  <div className="min-w-0">
+                    <p
+                      className="
+                        truncate
+                        text-xs
+                        sm:text-sm
+                        font-semibold
+                        text-neutral-850
+                      "
+                    >
+                      {file.name}
+                    </p>
+
+                    <p className="text-[10px] sm:text-xs text-zinc-500 font-medium">
+                      {(file.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onRemove(index)}
+                  className="
+                    rounded-lg
+                    sm:rounded-xl
+                    p-1.5
+                    sm:p-2
+                    text-zinc-500
+                    transition
+                    hover:bg-rose-50
+                    hover:text-rose-600
+                    shrink-0
+                    cursor-pointer
+                  "
+                >
+                  <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </button>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
       </div>
     </div>
   );

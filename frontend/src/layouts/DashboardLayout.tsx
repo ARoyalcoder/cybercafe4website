@@ -17,12 +17,12 @@ export default function DashboardLayout({
   });
 
   return (
-    <div className="min-h-screen bg-background-dark text-white font-sans selection:bg-brand-primary/20 selection:text-white">
+    <div className="min-h-screen bg-background-dark text-neutral-900 font-sans selection:bg-brand-accent/20 selection:text-neutral-900">
       <div className="flex">
         {/* Sidebar Backdrop overlay on mobile */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs lg:hidden transition-opacity duration-300"
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden transition-opacity duration-300"
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -39,7 +39,7 @@ export default function DashboardLayout({
               top-0
               z-30
               border-b
-              border-white/5
+              border-zinc-200/80
               bg-background-dark/80
               backdrop-blur-xl
             "

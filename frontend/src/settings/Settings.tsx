@@ -61,11 +61,11 @@ export default function Settings() {
         {/* Header */}
 
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white">
+          <h1 className="text-4xl font-bold text-neutral-900">
             Settings
           </h1>
 
-          <p className="text-slate-400 mt-2">
+          <p className="text-zinc-500 mt-2">
             Manage account preferences and
             customer upload permissions.
           </p>
@@ -77,38 +77,41 @@ export default function Settings() {
           className="
           rounded-3xl
           overflow-hidden
-          glass-panel
+          bg-white
+          border
+          border-zinc-200
+          shadow-sm
         "
         >
           {/* Card Header */}
 
-          <div className="p-6 border-b border-white/5">
+          <div className="p-6 border-b border-zinc-205">
             <div className="flex items-center gap-4">
               <div
                 className="
                 w-14
                 h-14
                 rounded-2xl
-                bg-linear-to-br
-                from-violet-500/20
-                to-cyan-500/20
+                bg-amber-50
                 flex
                 items-center
                 justify-center
+                border
+                border-amber-100
               "
               >
                 <Shield
                   size={26}
-                  className="text-cyan-400"
+                  className="text-amber-700"
                 />
               </div>
 
               <div>
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-bold text-neutral-850">
                   Upload Permissions
                 </h2>
 
-                <p className="text-slate-400 text-sm mt-1">
+                <p className="text-zinc-500 text-sm mt-1">
                   Control whether customers
                   can upload documents.
                 </p>
@@ -126,24 +129,26 @@ export default function Settings() {
                   w-14
                   h-14
                   rounded-2xl
-                  bg-green-500/10
+                  bg-emerald-50
                   flex
                   items-center
                   justify-center
+                  border
+                  border-emerald-100
                 "
                 >
                   <Upload
                     size={24}
-                    className="text-green-400"
+                    className="text-emerald-700"
                   />
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-white">
+                  <h3 className="font-bold text-neutral-850">
                     Allow Customer Uploads
                   </h3>
 
-                  <p className="text-sm text-slate-400 mt-1 max-w-lg">
+                  <p className="text-sm text-zinc-500 mt-1 max-w-lg">
                     Customers can upload
                     files using your QR code
                     and public upload link.
@@ -164,10 +169,11 @@ export default function Settings() {
                 rounded-full
                 transition-all
                 duration-300
+                cursor-pointer
 
                 ${uploadEnabled
-                    ? "bg-green-500"
-                    : "bg-slate-700"
+                    ? "bg-emerald-600"
+                    : "bg-zinc-200"
                   }
               `}
               >
@@ -178,7 +184,7 @@ export default function Settings() {
                   w-6
                   rounded-full
                   bg-white
-                  shadow-lg
+                  shadow-md
                   transition-all
                   duration-300
 
@@ -199,26 +205,25 @@ export default function Settings() {
           className="
           mt-8
           rounded-3xl
-          bg-linear-to-r
-          from-violet-600
-          via-blue-600
-          to-cyan-500
+          bg-neutral-950
+          border
+          border-neutral-900
           p-8
           text-white
-          shadow-2xl
+          shadow-lg
         "
         >
-          <p className="text-white/80 text-sm">
+          <p className="text-zinc-400 text-sm font-semibold">
             Current Status
           </p>
 
-          <h3 className="text-3xl font-bold mt-3">
+          <h3 className="text-3xl font-extrabold mt-3 text-white">
             {uploadEnabled
               ? "Uploads Enabled"
               : "Uploads Disabled"}
           </h3>
 
-          <p className="mt-3 text-white/90 max-w-2xl">
+          <p className="mt-3 text-zinc-400 max-w-2xl text-sm leading-relaxed">
             {uploadEnabled
               ? "Customers can currently upload documents using your public upload page and QR code."
               : "Customer uploads are currently blocked. Users will not be able to submit files until uploads are enabled again."}
@@ -231,13 +236,13 @@ export default function Settings() {
               w-3
               rounded-full
               ${uploadEnabled
-                  ? "bg-green-300"
-                  : "bg-red-300"
+                  ? "bg-emerald-500"
+                  : "bg-rose-500"
                 }
             `}
             />
 
-            <span className="font-medium">
+            <span className="font-semibold text-sm">
               {uploadEnabled
                 ? "System Operational"
                 : "System Restricted"}

@@ -37,23 +37,23 @@ export default function Navbar() {
     <header 
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "border-b border-white/5 bg-[#030712]/75 backdrop-blur-xl shadow-lg" 
+          ? "border-b border-zinc-200/60 bg-[#f8f9fa]/80 backdrop-blur-xl shadow-xs" 
           : "bg-transparent"
       }`}
     >
       {/* Scroll Progress Bar */}
       <div 
-        className="h-[3px] bg-gradient-to-r from-violet-600 via-purple-500 to-cyan-400 origin-left transition-all duration-75"
+        className="h-[3px] bg-amber-700 origin-left transition-all duration-75"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-violet-500/20">
+        <div className="flex items-center gap-3 cursor-pointer animate-pulse" onClick={() => navigate("/")}>
+          <div className="h-10 w-10 rounded-xl bg-neutral-950 flex items-center justify-center text-white font-black text-lg shadow-sm">
             D
           </div>
-          <span className="font-bold text-xl text-white tracking-tight">DocFlow</span>
+          <span className="font-extrabold text-xl text-neutral-900 tracking-tight">DocFlow</span>
         </div>
 
         {/* Desktop nav */}
@@ -62,10 +62,10 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-slate-400 hover:text-white transition-colors relative py-2 group"
+              className="text-sm font-semibold text-zinc-550 hover:text-neutral-950 transition-colors relative py-2 group"
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-cyan-400 group-hover:w-full transition-all duration-300" />
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-amber-750 group-hover:w-full transition-all duration-300" />
             </a>
           ))}
         </nav>
@@ -75,7 +75,7 @@ export default function Navbar() {
           <Magnetic strength={0.2}>
             <button
               onClick={() => navigate("/login")}
-              className="text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer px-3 py-1.5"
+              className="text-sm font-semibold text-zinc-550 hover:text-neutral-950 transition-colors cursor-pointer px-3 py-1.5"
             >
               Login
             </button>
@@ -84,7 +84,7 @@ export default function Navbar() {
           <Magnetic strength={0.15}>
             <button
               onClick={() => navigate("/login")}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-violet-600 to-cyan-500 text-white hover:shadow-violet-500/35 hover:scale-[1.03] shadow-md shadow-violet-500/20 transition-all cursor-pointer border border-white/10"
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-neutral-950 text-white hover:bg-neutral-900 hover:scale-[1.02] shadow-sm transition-all cursor-pointer border border-neutral-900"
             >
               Get Started
             </button>
@@ -94,7 +94,7 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition-all"
+          className="md:hidden p-2 text-zinc-500 hover:text-neutral-900 rounded-xl hover:bg-zinc-100 transition-all cursor-pointer"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -108,7 +108,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden border-b border-white/5 bg-[#030712]/95 backdrop-blur-2xl overflow-hidden"
+            className="md:hidden border-b border-zinc-200 bg-white/95 backdrop-blur-2xl overflow-hidden"
           >
             <div className="px-4 py-6 space-y-4 flex flex-col">
               {links.map((link) => (
@@ -116,18 +116,18 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-medium text-slate-400 hover:text-white transition-colors"
+                  className="text-base font-semibold text-zinc-550 hover:text-neutral-950 transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
-              <hr className="border-white/5" />
+              <hr className="border-zinc-100" />
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   navigate("/login");
                 }}
-                className="w-full text-center py-2.5 text-base font-medium text-slate-300 hover:text-white transition-colors"
+                className="w-full text-center py-2.5 text-base font-bold text-zinc-550 hover:text-neutral-950 transition-colors"
               >
                 Login
               </button>
@@ -136,7 +136,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   navigate("/login");
                 }}
-                className="w-full py-3 rounded-xl text-base font-semibold bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-center hover:opacity-90 shadow-md shadow-violet-600/20"
+                className="w-full py-3 rounded-xl text-base font-bold bg-neutral-950 text-white text-center hover:bg-neutral-900 shadow-sm"
               >
                 Get Started
               </button>

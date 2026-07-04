@@ -45,9 +45,9 @@ const StyledWrapper = styled.div`
 
   .loader {
     --duration: 3s;
-    --primary: rgba(39, 94, 254, 1);
-    --primary-light: #2f71ff;
-    --primary-rgba: rgba(39, 94, 254, 0);
+    --primary: rgba(217, 119, 6, 1);
+    --primary-light: #f59e0b;
+    --primary-rgba: rgba(217, 119, 6, 0);
     width: 200px;
     height: 320px;
     position: relative;
@@ -68,8 +68,8 @@ const StyledWrapper = styled.div`
     position: absolute;
     right: 32%;
     bottom: -11px;
-  /* change the back groung color on switching from light to dark mood */
-    background:#030712;
+    /* match background color on switching from dark to light mode */
+    background: #f8f9fa;
     transform: translateZ(200px) rotate(var(--r));
     -webkit-animation: mask var(--duration) linear forwards infinite;
     animation: mask var(--duration) linear forwards infinite;

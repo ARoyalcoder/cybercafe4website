@@ -69,10 +69,10 @@ export default function FolderCard({
   };
 
   const statusColor = {
-    pending: "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20",
-    completed: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
-    approved: "bg-green-500/10 text-green-400 border border-green-500/20",
-    rejected: "bg-red-500/10 text-red-400 border border-red-500/20",
+    pending: "bg-amber-50 text-amber-800 border border-amber-200/60",
+    completed: "bg-zinc-100 text-zinc-800 border border-zinc-250",
+    approved: "bg-emerald-50 text-emerald-700 border border-emerald-100",
+    rejected: "bg-red-50 text-red-700 border border-red-100",
   };
 
   return (
@@ -105,15 +105,14 @@ export default function FolderCard({
           rounded-t-xl
           border-t
           border-x
-          backdrop-blur-xl
           transition-all
           duration-300
           z-0
           ${selected
-            ? "bg-amber-500/25! border-amber-500!"
+            ? "bg-amber-50! border-amber-600/30!"
             : !isOpened
-              ? "bg-amber-500/10! border-amber-500/40!"
-              : "bg-white/2! border-white/5!"
+              ? "bg-amber-50/40! border-amber-600/20!"
+              : "bg-white! border-zinc-200!"
           }
         `}
       />
@@ -127,27 +126,10 @@ export default function FolderCard({
           transition-all
           duration-300
           ${selected
-            ? "bg-amber-500/15! border-amber-500! shadow-[0_0_20px_rgba(245,158,11,0.25)]"
+            ? "bg-white! border-amber-600! shadow-[0_8px_30px_rgba(217,119,6,0.06)]"
             : !isOpened
-              ? "bg-amber-500/5! border-amber-500/40! shadow-[0_0_20px_rgba(245,158,11,0.15)]"
-              : "bg-white/2! border-white/5!"
-          }
-        `}
-      />
-
-      <div
-        className={`
-          group
-          rounded-3xl
-          overflow-hidden
-          glass-card
-          transition-all
-          duration-300
-          ${selected
-            ? "bg-amber-500/15! border-amber-500! shadow-[0_0_20px_rgba(245,158,11,0.25)]"
-            : !isOpened
-              ? "bg-amber-500/5! border-amber-500/40! shadow-[0_0_20px_rgba(245,158,11,0.15)]"
-              : "bg-white/2! border-white/5!"
+              ? "bg-white! border-amber-600/30! shadow-[0_8px_30px_rgba(217,119,6,0.04)]"
+              : "bg-white! border-zinc-200! shadow-[0_8px_30px_rgba(0,0,0,0.02)]"
           }
         `}
       >
@@ -156,9 +138,9 @@ export default function FolderCard({
           className="
             h-1
             bg-linear-to-r
-            from-amber-500
-            via-yellow-400
-            to-amber-600
+            from-amber-650
+            via-amber-550
+            to-amber-750
           "
         />
 
@@ -177,10 +159,10 @@ export default function FolderCard({
                   transition-colors
                   duration-300
                   ${selected
-                    ? "bg-amber-500/30"
+                    ? "bg-amber-50"
                     : !isOpened
-                      ? "bg-amber-500/20"
-                      : "bg-amber-500/10"
+                      ? "bg-amber-50/70"
+                      : "bg-zinc-50"
                   }
                 `}
               >
@@ -190,10 +172,10 @@ export default function FolderCard({
                     transition-colors
                     duration-300
                     ${selected
-                      ? "text-amber-400"
+                      ? "text-amber-700"
                       : !isOpened
-                        ? "text-amber-300 animate-pulse"
-                        : "text-amber-500/80"
+                        ? "text-amber-600 animate-pulse"
+                        : "text-amber-700/70"
                     }
                   `}
                 />
@@ -201,7 +183,7 @@ export default function FolderCard({
 
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-semibold text-white text-lg line-clamp-1">
+                  <h2 className="font-bold text-neutral-800 text-lg line-clamp-1">
                     {folder.folderName}
                   </h2>
                   {!isOpened && !selected && (
@@ -214,10 +196,10 @@ export default function FolderCard({
                       tracking-wide
                       uppercase
                       rounded-md
-                      bg-cyan-500/20
-                      text-cyan-400
+                      bg-amber-100
+                      text-amber-800
                       border
-                      border-cyan-500/30
+                      border-amber-250
                       animate-pulse
                     ">
                       New
@@ -225,7 +207,7 @@ export default function FolderCard({
                   )}
                 </div>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-zinc-400">
                   #{folder._id.slice(-6)}
                 </p>
               </div>
@@ -240,7 +222,7 @@ export default function FolderCard({
                 className="
                   h-4
                   w-4
-                  accent-violet-500
+                  accent-amber-700
                   cursor-pointer
                 "
               />
@@ -257,7 +239,7 @@ export default function FolderCard({
                 px-3
                 py-1
                 text-xs
-                font-medium
+                font-semibold
                 ${statusColor[folder.status] || statusColor.pending}
               `}
             >
@@ -268,27 +250,27 @@ export default function FolderCard({
           {/* Details */}
           <div className="mt-5 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-slate-400">
+              <div className="flex items-center gap-2 text-zinc-500">
                 <User size={16} />
                 <span className="text-sm">
                   Customer
                 </span>
               </div>
 
-              <span className="text-sm font-medium text-white">
+              <span className="text-sm font-semibold text-neutral-800">
                 {folder.customerName}
               </span>
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-slate-400">
+              <div className="flex items-center gap-2 text-zinc-500">
                 <Files size={16} />
                 <span className="text-sm">
                   Files
                 </span>
               </div>
 
-              <span className="text-sm font-medium text-white">
+              <span className="text-sm font-bold text-neutral-800">
                 {folder.totalFiles}
               </span>
             </div>
@@ -302,22 +284,23 @@ export default function FolderCard({
               mt-5
               pt-4
               border-t
-              border-white/10
+              border-zinc-100
               flex
               items-center
               justify-between
             "
           >
-            <span className="text-sm font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
+            <span className="text-sm font-bold text-amber-700 group-hover:text-amber-800 transition-colors">
               Open Folder
             </span>
 
             <ChevronRight
               size={18}
               className="
-                text-slate-500
+                text-zinc-400
                 transition-transform
                 group-hover:translate-x-1
+                group-hover:text-amber-700
               "
             />
           </div>

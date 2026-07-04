@@ -157,222 +157,232 @@ export default function FolderDetails() {
     files,
   } = data;
 
-  return (<DashboardLayout>
-    {/* Folder Header */}
+  return (
+    <DashboardLayout>
+      {/* Folder Header */}
 
-
-    <section
-      className="
-    rounded-3xl
-    glass-panel
-    p-6
-    md:p-8
-  "
-    >
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h1 className="text-4xl font-bold text-white">
-            {folder.folderName}
-          </h1>
-
-          <p className="mt-2 text-slate-400">
-            Customer document collection folder
-          </p>
-        </div>
-
-        <div
-          className="
-        self-start
-        rounded-full
-        border
-        border-violet-500/20
-        bg-violet-500/10
-        px-5
-        py-2
-        text-sm
-        font-medium
-        text-violet-400
-      "
-        >
-          {files.length} Files
-        </div>
-      </div>
-
-      {/* Overview Cards */}
-
-      <div
+      <section
         className="
-    grid
-    grid-cols-1
-    sm:grid-cols-3
-    gap-6
-    mt-6
-  "
-      >        <div
-        className="
-        rounded-2xl
-        glass-card
-        p-5
-      "
-      >
-          <p className="text-sm text-slate-400">
-            Customer
-          </p>
-
-          <p className="mt-2 font-semibold text-white">
-            {folder.customerName}
-          </p>
-        </div>
-
-        <div
-          className="
-        rounded-2xl
-        glass-card
-        p-5
-      "
-        >
-          <p className="text-sm text-slate-400">
-            Documents
-          </p>
-
-          <p className="mt-2 font-semibold text-white">
-            {files.length}
-          </p>
-        </div>
-
-        <div
-          className="
-        rounded-2xl
-        glass-card
-        p-5
-      "
-        >
-          <p className="text-sm text-slate-400">
-            Created
-          </p>
-
-          <p className="mt-2 font-semibold text-white">
-            {new Intl.DateTimeFormat(
-              "en-IN",
-              {
-                dateStyle: "medium",
-              }
-            ).format(
-              new Date(
-                folder.createdAt
-              )
-            )}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    {/* Documents Section */}
-
-    <section
-      className="
-    mt-6
-    rounded-3xl
-    border
-    border-white/10
-    bg-white/5
-    backdrop-blur-xl
-    p-5
-    md:p-6
-  "
-    >
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-white">
-            Documents
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-400">
-            Uploaded customer files
-          </p>
-        </div>
-
-        <span
-          className="
-        rounded-full
-        border
-        border-violet-500/20
-        bg-violet-500/10
-        px-4
-        py-1
-        text-sm
-        font-medium
-        text-violet-400
-      "
-        >
-          {files.length} Files
-        </span>
-      </div>
-
-      {files.length === 0 ? (
-        <div className="py-20 text-center">
-          <div
-            className="
-          mx-auto
-          flex
-          h-20
-          w-20
-          items-center
-          justify-center
           rounded-3xl
-          bg-white/5
-          text-4xl
+          bg-white
+          border
+          border-zinc-200
+          shadow-sm
+          p-6
+          md:p-8
         "
-          >
-            📂
+      >
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h1 className="text-4xl font-bold text-neutral-900">
+              {folder.folderName}
+            </h1>
+
+            <p className="mt-2 text-zinc-500">
+              Customer document collection folder
+            </p>
           </div>
 
-          <h3 className="mt-5 text-xl font-semibold text-white">
-            No Documents Found
-          </h3>
-
-          <p className="mt-2 text-slate-400">
-            Uploaded files will appear here.
-          </p>
+          <div
+            className="
+              self-start
+              rounded-full
+              border
+              border-amber-750/20
+              bg-amber-50
+              px-5
+              py-2
+              text-sm
+              font-semibold
+              text-amber-800
+            "
+          >
+            {files.length} Files
+          </div>
         </div>
-      ) : (
+
+        {/* Overview Cards */}
+
         <div
           className="
-        grid
-        grid-cols-1
-        sm:grid-cols-2
-        md:grid-cols-3
-        lg:grid-cols-4
-        gap-6
-      "
+            grid
+            grid-cols-1
+            sm:grid-cols-3
+            gap-6
+            mt-6
+          "
         >
-          {files.map((file) => (
-            <DocumentCard
-              key={file._id}
-              file={file}
-              onPreview={
-                handlePreview
-              }
-              onDownload={
-                handleDownload
-              }
-              selected={selectedFiles.includes(file._id)}
-              onSelect={handleSelectFile}
-            />
-          ))}
+          <div
+            className="
+              rounded-2xl
+              border
+              border-zinc-200
+              bg-zinc-50/50
+              p-5
+            "
+          >
+            <p className="text-sm text-zinc-500 font-medium">
+              Customer
+            </p>
+
+            <p className="mt-2 font-bold text-neutral-850">
+              {folder.customerName}
+            </p>
+          </div>
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-zinc-200
+              bg-zinc-50/50
+              p-5
+            "
+          >
+            <p className="text-sm text-zinc-500 font-medium">
+              Documents
+            </p>
+
+            <p className="mt-2 font-bold text-neutral-850">
+              {files.length}
+            </p>
+          </div>
+
+          <div
+            className="
+              rounded-2xl
+              border
+              border-zinc-200
+              bg-zinc-50/50
+              p-5
+            "
+          >
+            <p className="text-sm text-zinc-500 font-medium">
+              Created
+            </p>
+
+            <p className="mt-2 font-bold text-neutral-850">
+              {new Intl.DateTimeFormat(
+                "en-IN",
+                {
+                  dateStyle: "medium",
+                }
+              ).format(
+                new Date(
+                  folder.createdAt
+                )
+              )}
+            </p>
+          </div>
         </div>
-      )}
-    </section>
+      </section>
 
-    <FilePreviewModal
-      file={previewFile}
-      onClose={
-        handleClosePreview
-      }
-    />
+      {/* Documents Section */}
 
+      <section
+        className="
+          mt-6
+          rounded-3xl
+          border
+          border-zinc-200
+          bg-white
+          p-5
+          md:p-6
+          shadow-sm
+        "
+      >
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-bold text-neutral-900">
+              Documents
+            </h2>
 
-  </DashboardLayout>
+            <p className="mt-1 text-sm text-zinc-500">
+              Uploaded customer files
+            </p>
+          </div>
+
+          <span
+            className="
+              rounded-full
+              border
+              border-amber-750/20
+              bg-amber-50
+              px-4
+              py-1
+              text-sm
+              font-semibold
+              text-amber-800
+            "
+          >
+            {files.length} Files
+          </span>
+        </div>
+
+        {files.length === 0 ? (
+          <div className="py-20 text-center">
+            <div
+              className="
+                mx-auto
+                flex
+                h-20
+                w-20
+                items-center
+                justify-center
+                rounded-3xl
+                bg-zinc-50
+                text-4xl
+                border
+                border-zinc-200
+              "
+            >
+              📂
+            </div>
+
+            <h3 className="mt-5 text-xl font-bold text-neutral-800">
+              No Documents Found
+            </h3>
+
+            <p className="mt-2 text-zinc-500">
+              Uploaded files will appear here.
+            </p>
+          </div>
+        ) : (
+          <div
+            className="
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              md:grid-cols-3
+              lg:grid-cols-4
+              gap-6
+            "
+          >
+            {files.map((file) => (
+              <DocumentCard
+                key={file._id}
+                file={file}
+                onPreview={
+                  handlePreview
+                }
+                onDownload={
+                  handleDownload
+                }
+                selected={selectedFiles.includes(file._id)}
+                onSelect={handleSelectFile}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <FilePreviewModal
+        file={previewFile}
+        onClose={
+          handleClosePreview
+        }
+      />
+    </DashboardLayout>
   );
 
 }

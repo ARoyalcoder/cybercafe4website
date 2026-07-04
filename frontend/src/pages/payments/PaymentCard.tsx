@@ -21,12 +21,12 @@ export default function PaymentCard({
       className="
         rounded-3xl
         border
-        border-white/10
-         bg-white/5
-        backdrop-blur-xl
+        border-zinc-200
+        bg-white
         p-6
-        hover:bg-white/10
+        hover:shadow-md
         transition-all
+        shadow-sm
       "
     >
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -38,9 +38,7 @@ export default function PaymentCard({
               w-14
               h-14
               rounded-2xl
-              bg-linear-to-br
-              from-blue-500/20
-              to-cyan-500/20
+              bg-amber-50
               flex
               items-center
               justify-center
@@ -48,13 +46,13 @@ export default function PaymentCard({
           >
             <CreditCard
               size={26}
-              className="text-cyan-400"
+              className="text-amber-700"
             />
           </div>
 
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-extrabold text-neutral-900">
                 ₹{payment.amount}
               </h2>
 
@@ -66,21 +64,21 @@ export default function PaymentCard({
                   text-xs
                   font-semibold
                   uppercase
-                  bg-violet-500/15
-                  text-violet-300
+                  bg-amber-105
+                  text-amber-800
                   border
-                  border-violet-500/20
+                  border-amber-200/60
                 "
               >
                 {payment.plan}
               </span>
             </div>
 
-            <p className="text-slate-400 text-sm mt-3 break-all">
+            <p className="text-zinc-550 text-sm mt-3 break-all font-medium">
               Payment ID: {payment.paymentId}
             </p>
 
-            <p className="text-slate-500 text-sm break-all">
+            <p className="text-zinc-400 text-sm break-all font-medium">
               Order ID: {payment.orderId}
             </p>
           </div>
@@ -97,20 +95,20 @@ export default function PaymentCard({
               rounded-full
               px-4
               py-2
-              bg-green-500/15
+              bg-emerald-50
               border
-              border-green-500/20
-              text-green-400
+              border-emerald-100
+              text-emerald-700
             "
           >
             <CheckCircle size={16} />
 
-            <span className="font-medium capitalize">
+            <span className="font-semibold capitalize">
               {payment.status}
             </span>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 text-slate-400">
+          <div className="mt-4 flex items-center gap-2 text-zinc-500 font-medium">
             <Calendar size={16} />
 
             <span className="text-sm">

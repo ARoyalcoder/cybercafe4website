@@ -17,11 +17,11 @@ export default function RecentUploads({
     <div className="mt-10">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-neutral-900">
             Recent Uploads
           </h2>
 
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-zinc-500 mt-1">
             Latest customer uploads
           </p>
         </div>
@@ -29,9 +29,9 @@ export default function RecentUploads({
         <Link
           to="/folders"
           className="
-            text-cyan-400
-            font-medium
-            hover:text-cyan-300
+            text-amber-700
+            font-semibold
+            hover:text-amber-800
             transition
           "
         >
@@ -44,23 +44,23 @@ export default function RecentUploads({
           className="
             rounded-3xl
             border
-            border-white/10
-            bg-white/5
-            backdrop-blur-xl
+            border-zinc-200
+            bg-white
             p-12
             text-center
+            shadow-sm
           "
         >
           <FolderOpen
             size={50}
-            className="mx-auto text-slate-500"
+            className="mx-auto text-zinc-300"
           />
 
-          <h3 className="mt-4 text-lg font-semibold text-white">
+          <h3 className="mt-4 text-lg font-semibold text-neutral-850">
             No Uploads Yet
           </h3>
 
-          <p className="text-slate-400 mt-2">
+          <p className="text-zinc-500 mt-2">
             Recent uploads will appear here.
           </p>
         </div>
@@ -76,13 +76,12 @@ export default function RecentUploads({
                   group
                   rounded-3xl
                   border
-                  border-white/10
-                  bg-white/5
-                  backdrop-blur-xl
+                  border-zinc-200
+                  bg-white
                   p-5
-                  hover:bg-white/10
-                  hover:border-violet-500/20
+                  hover:border-amber-700/20
                   hover:-translate-y-1
+                  hover:shadow-md
                   transition-all
                   duration-300
                 "
@@ -95,9 +94,7 @@ export default function RecentUploads({
                       w-14
                       h-14
                       rounded-2xl
-                      bg-linear-to-br
-                      from-violet-500/20
-                      to-cyan-500/20
+                      bg-amber-50
                       flex
                       items-center
                       justify-center
@@ -105,15 +102,15 @@ export default function RecentUploads({
                   >
                     <FolderOpen
                       size={28}
-                      className="text-cyan-400"
+                      className="text-amber-700"
                     />
                   </div>
 
                   <ChevronRight
                     size={18}
                     className="
-                      text-slate-500
-                      group-hover:text-cyan-400
+                      text-zinc-400
+                      group-hover:text-amber-700
                       group-hover:translate-x-1
                       transition-all
                     "
@@ -123,11 +120,11 @@ export default function RecentUploads({
                 {/* Content */}
 
                 <div className="mt-5">
-                  <h3 className="font-semibold text-white truncate">
+                  <h3 className="font-semibold text-neutral-850 truncate">
                     {folder.customerName}
                   </h3>
 
-                  <p className="text-sm text-slate-400 truncate mt-1">
+                  <p className="text-sm text-zinc-500 truncate mt-1">
                     {folder.folderName}
                   </p>
                 </div>
@@ -136,11 +133,11 @@ export default function RecentUploads({
 
                 <div className="mt-5 flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-zinc-400">
                       Files
                     </p>
 
-                    <p className="font-bold text-lg text-white">
+                    <p className="font-bold text-lg text-neutral-800">
                       {folder.totalFiles}
                     </p>
                   </div>
@@ -152,10 +149,10 @@ export default function RecentUploads({
                       rounded-full
                       text-xs
                       font-medium
-                      bg-green-500/15
-                      text-green-400
+                      bg-emerald-50
+                      text-emerald-700
                       border
-                      border-green-500/20
+                      border-emerald-100
                     "
                   >
                     Active
@@ -169,12 +166,12 @@ export default function RecentUploads({
                     mt-4
                     pt-4
                     border-t
-                    border-white/10
+                    border-zinc-150
                     flex
                     items-center
                     gap-2
                     text-xs
-                    text-slate-500
+                    text-zinc-400
                   "
                 >
                   <Clock3 size={13} />

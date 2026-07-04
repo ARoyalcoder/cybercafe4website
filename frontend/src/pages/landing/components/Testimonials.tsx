@@ -67,7 +67,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-24 border-t border-white/5 relative z-10">
+    <section className="py-24 border-t border-zinc-200/60 relative z-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -78,13 +78,13 @@ export default function Testimonials() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-purple-400 bg-purple-400/10 border border-purple-500/20 mb-4 inline-block">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-amber-805 bg-amber-50 border border-amber-200 mb-4 inline-block">
               Reviews
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
               Trusted by Teams Worldwide
             </h2>
-            <p className="mt-4 text-base text-slate-400 leading-relaxed">
+            <p className="mt-4 text-base text-zinc-550 leading-relaxed font-medium">
               See how operations managers, developers, and businesses utilize DocFlow to keep document archives clean and accessible.
             </p>
           </motion.div>
@@ -93,7 +93,7 @@ export default function Testimonials() {
         {/* Carousel Container */}
         <div className="relative max-w-4xl mx-auto min-h-[340px] md:min-h-[280px] flex items-center justify-center">
           {/* Decorative quote icon */}
-          <div className="absolute top-0 left-4 text-white/[0.03] -translate-y-6 z-0">
+          <div className="absolute top-0 left-4 text-zinc-200/40 -translate-y-6 z-0">
             <Quote size={120} fill="currentColor" />
           </div>
 
@@ -106,7 +106,7 @@ export default function Testimonials() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="w-full p-8 md:p-12 rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-white/[0.01] backdrop-blur-xl shadow-2xl relative z-10 flex flex-col justify-between"
+              className="w-full p-8 md:p-12 rounded-3xl border border-zinc-200 bg-white shadow-xl relative z-10 flex flex-col justify-between"
             >
               {/* Star ratings */}
               <div>
@@ -124,23 +124,23 @@ export default function Testimonials() {
                 </div>
                 
                 {/* Review Text */}
-                <p className="text-base md:text-lg text-slate-200 leading-relaxed italic text-left">
+                <p className="text-base md:text-lg text-neutral-850 leading-relaxed italic text-left font-medium">
                   "{testimonials[activeIndex].review}"
                 </p>
               </div>
 
               {/* Reviewer Meta info */}
-              <div className="flex items-center gap-4 mt-8 border-t border-white/5 pt-6 text-left">
+              <div className="flex items-center gap-4 mt-8 border-t border-zinc-150 pt-6 text-left">
                 <motion.img 
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   src={testimonials[activeIndex].avatarUrl} 
                   alt={testimonials[activeIndex].name} 
-                  className="h-12 w-12 rounded-full border border-white/10 shadow-lg" 
+                  className="h-12 w-12 rounded-full border border-zinc-200 shadow-sm" 
                 />
                 <div>
-                  <h4 className="text-sm font-semibold text-white">{testimonials[activeIndex].name}</h4>
-                  <p className="text-xs text-slate-500">{testimonials[activeIndex].role} • <span className="text-cyan-400 font-medium">{testimonials[activeIndex].company}</span></p>
+                  <h4 className="text-sm font-bold text-neutral-900">{testimonials[activeIndex].name}</h4>
+                  <p className="text-xs text-zinc-500">{testimonials[activeIndex].role} • <span className="text-amber-800 font-bold">{testimonials[activeIndex].company}</span></p>
                 </div>
               </div>
             </motion.div>
@@ -159,7 +159,7 @@ export default function Testimonials() {
                   setActiveIndex(idx);
                 }}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === activeIndex ? "w-6 bg-cyan-400" : "w-2 bg-white/20"
+                  idx === activeIndex ? "w-6 bg-amber-700" : "w-2 bg-zinc-250"
                 }`}
               />
             ))}
@@ -169,13 +169,13 @@ export default function Testimonials() {
           <div className="flex gap-3">
             <button
               onClick={handlePrev}
-              className="p-2.5 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/10 text-white transition-all cursor-pointer"
+              className="p-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-neutral-850 transition-all cursor-pointer shadow-xs"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={handleNext}
-              className="p-2.5 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/10 text-white transition-all cursor-pointer"
+              className="p-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-neutral-850 transition-all cursor-pointer shadow-xs"
             >
               <ChevronRight size={18} />
             </button>
